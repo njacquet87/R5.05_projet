@@ -29,15 +29,18 @@ class JeuVideoType extends AbstractType
             ])
             ->add('editeur', EntityType::class, [
                 'class' => Editeur::class,
-                'choice_label' => 'id',
+                'choice_label' => 'nom',
+                'placeholder' => 'Choisir un éditeur',
             ])
             ->add('genre', EntityType::class, [
                 'class' => Genre::class,
-                'choice_label' => 'id',
+                'choice_label' => 'nom',
+                'placeholder' => 'Choisir un genre',
             ])
             ->add('developpeur', EntityType::class, [
                 'class' => Developpeur::class,
-                'choice_label' => 'id',
+                'choice_label' => 'nom',
+                'placeholder' => 'Choisir un développeur',
             ])
         ;
     }
