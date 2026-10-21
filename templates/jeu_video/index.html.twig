@@ -27,8 +27,8 @@
             <tr>
                 <td>{{ jeu_video.id }}</td>
                 <td>{{ jeu_video.titre }}</td>
-                <td>{{ jeu_video.dateSortie ? jeu_video.dateSortie|date('d-m-Y') : '' }}</td>
-                <td>{{ jeu_video.prix }}</td>
+                <td>{{ jeu_video.dateSortie ? jeu_video.dateSortie|date('d/m/Y') : '' }}</td>
+                <td>{{ jeu_video.prix ? jeu_video.prix|format_currency('EUR', locale: 'de') : '' }}</td>
                 <td>{{ jeu_video.description }}</td>
                 <td>{{ jeu_video.editeur.nom }}</td>
                 <td>{{ jeu_video.genre.nom }}</td>
@@ -37,8 +37,8 @@
                 <!-- <td>{{ jeu_video.createdAt ? jeu_video.createdAt|date('Y-m-d H:i:s') : '' }}</td> -->
                 <!-- <td>{{ jeu_video.updatedAt ? jeu_video.updatedAt|date('Y-m-d H:i:s') : '' }}</td> -->
                 <td>
-                    <a href="{{ path('app_jeu_video_show', {'id': jeu_video.id}) }}">show</a>
-                    <a href="{{ path('app_jeu_video_edit', {'id': jeu_video.id}) }}">edit</a>
+                    <a href="{{ path('app_jeu_video_show', {'id': jeu_video.id}) }}">Consulter</a>
+                    <a href="{{ path('app_jeu_video_edit', {'id': jeu_video.id}) }}">Modifier</a>
                 </td>
             </tr>
         {% else %}
@@ -49,5 +49,5 @@
         </tbody>
     </table>
 
-    <a href="{{ path('app_jeu_video_new') }}">Create new</a>
+    <a href="{{ path('app_jeu_video_new') }}">Ajouter un jeu</a>
 {% endblock %}
