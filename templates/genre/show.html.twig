@@ -1,9 +1,9 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Genre{% endblock %}
+{% block title %}Genre : {{ genre.nom }}{% endblock %}
 
 {% block body %}
-    <h1>Genre</h1>
+    <h1>Genre : {{ genre.nom|capitalize }}</h1>
 
     <table class="table">
         <tbody>
@@ -20,23 +20,23 @@
                 <td>{{ genre.description }}</td>
             </tr>
             <tr>
-                <th>Actif</th>
-                <td>{{ genre.actif ? 'Yes' : 'No' }}</td>
+                <th>Est actif</th>
+                <td>{{ genre.actif ? 'Oui' : 'Non' }}</td>
             </tr>
             <tr>
-                <th>CreatedAt</th>
-                <td>{{ genre.createdAt ? genre.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+                <th>Date de création</th>
+                <td>{{ genre.createdAt ? genre.createdAt|date('d/m/Y H:i') : '' }}</td>
             </tr>
             <tr>
-                <th>UpdatedAt</th>
-                <td>{{ genre.updatedAt ? genre.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+                <th>Date de modification</th>
+                <td>{{ genre.updatedAt ? genre.updatedAt|date('d/m/Y H:i') : '' }}</td>
             </tr>
         </tbody>
     </table>
 
-    <a href="{{ path('app_genre_index') }}">back to list</a>
-
-    <a href="{{ path('app_genre_edit', {'id': genre.id}) }}">edit</a>
-
+    <a href="{{ path('app_genre_index') }}">Retour à la liste des genres</a>
+    <br>
+    <a href="{{ path('app_genre_edit', {'id': genre.id}) }}">Modifier</a>
+    <br>
     {{ include('genre/_delete_form.html.twig') }}
 {% endblock %}
