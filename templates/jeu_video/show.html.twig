@@ -3,7 +3,8 @@
 {% block title %}JeuVideo{% endblock %}
 
 {% block body %}
-    <h1>JeuVideo</h1>
+    <h1>JeuVideo {{ jeu_video.titre }}</h1>
+
 
     <table class="table">
         <tbody>
@@ -16,35 +17,43 @@
                 <td>{{ jeu_video.titre }}</td>
             </tr>
             <tr>
-                <th>DateSortie</th>
-                <td>{{ jeu_video.dateSortie ? jeu_video.dateSortie|date('Y-m-d') : '' }}</td>
+                <th>Date de sortie</th>
+                <td>{{ jeu_video.dateSortie ? jeu_video.dateSortie|date('d/m/Y') : '' }}</td>
             </tr>
             <tr>
                 <th>Prix</th>
-                <td>{{ jeu_video.prix }}</td>
+                <td>{{ jeu_video.prix|format_currency('EUR', locale='de') }}</td>
             </tr>
             <tr>
                 <th>Description</th>
                 <td>{{ jeu_video.description }}</td>
             </tr>
             <tr>
-                <th>ImageUrl</th>
-                <td>{{ jeu_video.imageUrl }}</td>
+                <th>Éditeur</th>
+                <td>{{ jeu_video.editeur.nom }}</td>
             </tr>
             <tr>
-                <th>CreatedAt</th>
-                <td>{{ jeu_video.createdAt ? jeu_video.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+                <th>Genre</th>
+                <td>{{ jeu_video.genre.nom }}</td>
             </tr>
             <tr>
-                <th>UpdatedAt</th>
-                <td>{{ jeu_video.updatedAt ? jeu_video.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+                <th>Développeur</th>
+                <td>{{ jeu_video.developpeur.nom }}</td>
+            </tr>
+            <tr>
+                <th>Date de création</th>
+                <td>{{ jeu_video.createdAt ? jeu_video.createdAt|date('d/m/Y H:i') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Date de modification</th>
+                <td>{{ jeu_video.updatedAt ? jeu_video.updatedAt|date('d/m/Y H:i') : '' }}</td>
             </tr>
         </tbody>
     </table>
-
-    <a href="{{ path('app_jeu_video_index') }}">back to list</a>
-
-    <a href="{{ path('app_jeu_video_edit', {'id': jeu_video.id}) }}">edit</a>
-
+    <br>
+    <a href="{{ path('app_jeu_video_index') }}">Retour à la liste des jeux</a>
+    <br>
+    <a href="{{ path('app_jeu_video_edit', {'id': jeu_video.id}) }}">Modifier ce jeu</a>
+    <br>
     {{ include('jeu_video/_delete_form.html.twig') }}
 {% endblock %}
