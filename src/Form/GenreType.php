@@ -14,12 +14,8 @@ class GenreType extends AbstractType
         $builder
             ->add('nom')
             ->add('description')
-            ->add('actif')
-            ->add('createdAt', null, [
-                'widget' => 'single_text'
-            ])
-            ->add('updatedAt', null, [
-                'widget' => 'single_text'
+            ->add('actif', null, [
+                'label' => 'Rendre actif ?'
             ])
         ;
     }
