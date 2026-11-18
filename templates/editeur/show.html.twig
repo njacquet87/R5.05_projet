@@ -1,9 +1,9 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Editeur{% endblock %}
+{% block title %}Editeur {{ editeur.nom }}{% endblock %}
 
 {% block body %}
-    <h1>Editeur</h1>
+    <h1>Editeur {{ editeur.nom }}</h1>
 
     <table class="table">
         <tbody>
@@ -21,26 +21,18 @@
             </tr>
             <tr>
                 <th>SiteWeb</th>
-                <td>{{ editeur.siteWeb }}</td>
+                <td><a href="{{ editeur.siteWeb }}">{{ editeur.siteWeb }}</a></td>
             </tr>
             <tr>
                 <th>Description</th>
                 <td>{{ editeur.description }}</td>
             </tr>
-            <tr>
-                <th>CreatedAt</th>
-                <td>{{ editeur.createdAt ? editeur.createdAt|date('Y-m-d H:i:s') : '' }}</td>
-            </tr>
-            <tr>
-                <th>UpdatedAt</th>
-                <td>{{ editeur.updatedAt ? editeur.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
-            </tr>
         </tbody>
     </table>
 
-    <a href="{{ path('app_editeur_index') }}">back to list</a>
-
-    <a href="{{ path('app_editeur_edit', {'id': editeur.id}) }}">edit</a>
+    <a href="{{ path('app_editeur_index') }}">Retour à la liste des éditeurs</a>
+    <br>
+    <a href="{{ path('app_editeur_edit', {'id': editeur.id}) }}">Modifier</a>
 
     {{ include('editeur/_delete_form.html.twig') }}
 {% endblock %}
