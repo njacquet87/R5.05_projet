@@ -20,7 +20,7 @@ class JeuVideoType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('titre')
+            ->add('titre',  TextType::class, ['attr' => ['class' => 'form-control']])
             ->add('dateSortie')
             ->add('prix', NumberType::class, [
                 'label' => 'Prix',
