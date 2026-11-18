@@ -10,13 +10,13 @@
             <tr>
                 <th>Id</th>
                 <th>Titre</th>
+                <th>ImageUrl</th>
                 <th>DateSortie</th>
                 <th>Prix</th>
                 <th>Description</th>
                 <th>Editeur</th>
                 <th>Genre</th>
                 <th>Developpeur</th>
-                <!-- <th>ImageUrl</th> -->
                 <!-- <th>CreatedAt</th> -->
                 <!-- <th>UpdatedAt</th> -->
                 <th>actions</th>
@@ -27,13 +27,19 @@
             <tr>
                 <td>{{ jeu_video.id }}</td>
                 <td>{{ jeu_video.titre }}</td>
+                <td>
+                    {% if jeu_video.imageUrl %}
+                        <img src="{{ asset('uploads/' ~ jeu_video.imageUrl) }}" alt="{{ jeu_video.titre }}" width="150">
+                    {% else %}
+                        <p>Aucune image pour ce jeux.</p>
+                    {% endif %}
+                </td>
                 <td>{{ jeu_video.dateSortie ? jeu_video.dateSortie|date('d/m/Y') : '' }}</td>
                 <td>{{ jeu_video.prix ? jeu_video.prix|format_currency('EUR', locale: 'de') : '' }}</td>
                 <td>{{ jeu_video.description }}</td>
                 <td>{{ jeu_video.editeur.nom }}</td>
                 <td>{{ jeu_video.genre.nom }}</td>
                 <td>{{ jeu_video.developpeur.nom }}</td>
-                <!-- <td>{{ jeu_video.imageUrl }}</td> -->
                 <!-- <td>{{ jeu_video.createdAt ? jeu_video.createdAt|date('Y-m-d H:i:s') : '' }}</td> -->
                 <!-- <td>{{ jeu_video.updatedAt ? jeu_video.updatedAt|date('Y-m-d H:i:s') : '' }}</td> -->
                 <td>

@@ -29,6 +29,16 @@
                 <td>{{ jeu_video.description }}</td>
             </tr>
             <tr>
+                <th>Image</th>
+                <td>
+                    {% if jeu_video.imageUrl %}
+                        <img src="{{ asset('uploads/' ~ jeu_video.imageUrl) }}" alt="{{ jeu_video.titre }}" width="150">
+                    {% else %}
+                        <p>Aucune image pour ce jeux.</p>
+                    {% endif %}
+                </td>
+            </tr>
+            <tr>
                 <th>Éditeur</th>
                 <td>{{ jeu_video.editeur.nom }}</td>
             </tr>

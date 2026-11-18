@@ -8,8 +8,12 @@ use App\Entity\Genre;
 use App\Entity\JeuVideo;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Validator\Constraints\Type;
+use Symfony\Component\Form\Extension\Core\Type\FileType;
+use Symfony\Component\Validator\Constraints\File;
 
 class JeuVideoType extends AbstractType
 {
@@ -18,14 +22,31 @@ class JeuVideoType extends AbstractType
         $builder
             ->add('titre')
             ->add('dateSortie')
-            ->add('prix')
-            ->add('description')
-            ->add('imageUrl')
-            ->add('createdAt', null, [
-                'widget' => 'single_text'
+            ->add('prix', NumberType::class, [
+                'label' => 'Prix',
+                'scale' => 2,
+                'html5' => true,
+                'attr' => [
+                    'min' => '0',
+                    'step' => '0.01',
+                ],
             ])
-            ->add('updatedAt', null, [
-                'widget' => 'single_text'
+            ->add('description')
+            ->add('image', FileType::class, [
+                'label' => 'Image',
+                'mapped' => false,
+                'constraints' => [
+                    new File([
+                        'maxSize' => '5M',
+                        'maxSizeMessage' => 'Le fichier est trop volumineux ({{ size }} {{ suffix }}). La taille maximale autorisée est de {{ limit }} {{ suffix }}.',
+                        'mimeTypes' => [
+                            'image/jpeg',
+                            'image/png',
+                            'image/gif',
+                        ],
+                        'mimeTypesMessage' => 'Veuillez sélectionner un type d\'image valide (JPEG, PNG ou GIF)',
+                    ])
+                ],
             ])
             ->add('editeur', EntityType::class, [
                 'class' => Editeur::class,
