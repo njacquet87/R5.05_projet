@@ -1,11 +1,11 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New Developpeur{% endblock %}
+{% block title %}Ajouter un développeur{% endblock %}
 
 {% block body %}
-    <h1>Create new Developpeur</h1>
+    <h1>Ajouter un développeur</h1>
 
     {{ include('developpeur/_form.html.twig') }}
 
-    <a href="{{ path('app_developpeur_index') }}">back to list</a>
+    <a href="{{ path('app_developpeur_index') }}">Retourner à la liste des développeurs</a>
 {% endblock %}

@@ -1,13 +1,13 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit Developpeur{% endblock %}
+{% block title %}Modifier le développeur {{ developpeur.nom }}{% endblock %}
 
 {% block body %}
-    <h1>Edit Developpeur</h1>
+    <h1>Modifier le développeur {{ developpeur.nom }}</h1>
 
-    {{ include('developpeur/_form.html.twig', {'button_label': 'Update'}) }}
+    {{ include('developpeur/_form.html.twig', {'button_label': 'Valider'}) }}
 
-    <a href="{{ path('app_developpeur_index') }}">back to list</a>
+    <a href="{{ path('app_developpeur_index') }}">Retourner à la liste des développeurs</a>
 
     {{ include('developpeur/_delete_form.html.twig') }}
 {% endblock %}

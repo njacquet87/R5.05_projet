@@ -1,9 +1,9 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Developpeur{% endblock %}
+{% block title %}Développeur {{ developpeur.nom }}{% endblock %}
 
 {% block body %}
-    <h1>Developpeur</h1>
+    <h1>Développeur {{ developpeur.nom }}</h1>
 
     <table class="table">
         <tbody>
@@ -21,26 +21,18 @@
             </tr>
             <tr>
                 <th>SiteWeb</th>
-                <td>{{ developpeur.siteWeb }}</td>
+                <td><a href="{{ developpeur.siteWeb }}">{{ developpeur.siteWeb }}</a></td>
             </tr>
             <tr>
                 <th>Description</th>
                 <td>{{ developpeur.description }}</td>
             </tr>
-            <tr>
-                <th>CreatedAt</th>
-                <td>{{ developpeur.createdAt ? developpeur.createdAt|date('Y-m-d H:i:s') : '' }}</td>
-            </tr>
-            <tr>
-                <th>UpdatedAt</th>
-                <td>{{ developpeur.updatedAt ? developpeur.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
-            </tr>
         </tbody>
     </table>
 
-    <a href="{{ path('app_developpeur_index') }}">back to list</a>
-
-    <a href="{{ path('app_developpeur_edit', {'id': developpeur.id}) }}">edit</a>
+    <a href="{{ path('app_developpeur_index') }}">Retour</a>
+    <br>
+    <a href="{{ path('app_developpeur_edit', {'id': developpeur.id}) }}">Modifier</a>
 
     {{ include('developpeur/_delete_form.html.twig') }}
 {% endblock %}

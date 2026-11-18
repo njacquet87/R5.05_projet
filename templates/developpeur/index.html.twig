@@ -1,9 +1,9 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Developpeur index{% endblock %}
+{% block title %}Liste des développeurs{% endblock %}
 
 {% block body %}
-    <h1>Developpeur index</h1>
+    <h1>Liste des développeurs</h1>
 
     <table class="table">
         <thead>
@@ -13,9 +13,7 @@
                 <th>Pays</th>
                 <th>SiteWeb</th>
                 <th>Description</th>
-                <th>CreatedAt</th>
-                <th>UpdatedAt</th>
-                <th>actions</th>
+                <th>Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -24,22 +22,20 @@
                 <td>{{ developpeur.id }}</td>
                 <td>{{ developpeur.nom }}</td>
                 <td>{{ developpeur.pays }}</td>
-                <td>{{ developpeur.siteWeb }}</td>
+                <td><a href="{{ developpeur.siteWeb }}">{{ developpeur.siteWeb }}</a></td>
                 <td>{{ developpeur.description }}</td>
-                <td>{{ developpeur.createdAt ? developpeur.createdAt|date('Y-m-d H:i:s') : '' }}</td>
-                <td>{{ developpeur.updatedAt ? developpeur.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
                 <td>
-                    <a href="{{ path('app_developpeur_show', {'id': developpeur.id}) }}">show</a>
-                    <a href="{{ path('app_developpeur_edit', {'id': developpeur.id}) }}">edit</a>
+                    <a href="{{ path('app_developpeur_show', {'id': developpeur.id}) }}">Consulter</a>
+                    <a href="{{ path('app_developpeur_edit', {'id': developpeur.id}) }}">Modifier</a>
                 </td>
             </tr>
         {% else %}
             <tr>
-                <td colspan="8">no records found</td>
+                <td colspan="8">Aucun résultat trouvé</td>
             </tr>
         {% endfor %}
         </tbody>
     </table>
 
-    <a href="{{ path('app_developpeur_new') }}">Create new</a>
+    <a href="{{ path('app_developpeur_new') }}">Ajouter un développeur</a>
 {% endblock %}
