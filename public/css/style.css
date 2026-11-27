@@ -1,0 +1,6 @@
+/* Symfony ajoute automatiquement la classe required sur le <label> des champs obligatoires */
+
+label.required::after {
+    content: " *";
+    color: #dc3545;
+}
