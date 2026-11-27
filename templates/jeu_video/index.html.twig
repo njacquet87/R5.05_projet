@@ -1,59 +1,56 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}JeuVideo index{% endblock %}
+{% block title %}Liste des jeux vidéo{% endblock %}
 
 {% block body %}
-    <h1>JeuVideo index</h1>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Liste des jeux vidéo</h1>
+        {{ include('components/button.html.twig', {'action': 'ajouter', 'href': path('app_jeu_video_new'), 'label': 'Ajouter un jeu', 'width': 150}) }}
+    </div>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Titre</th>
-                <th>ImageUrl</th>
-                <th>DateSortie</th>
-                <th>Prix</th>
-                <th>Description</th>
-                <th>Editeur</th>
-                <th>Genre</th>
-                <th>Developpeur</th>
-                <!-- <th>CreatedAt</th> -->
-                <!-- <th>UpdatedAt</th> -->
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for jeu_video in jeu_videos %}
-            <tr>
-                <td>{{ jeu_video.id }}</td>
-                <td>{{ jeu_video.titre }}</td>
-                <td>
-                    {% if jeu_video.imageUrl %}
-                        <img src="{{ asset('uploads/' ~ jeu_video.imageUrl) }}" alt="{{ jeu_video.titre }}" width="150">
-                    {% else %}
-                        <p>Aucune image pour ce jeux.</p>
-                    {% endif %}
-                </td>
-                <td>{{ jeu_video.dateSortie ? jeu_video.dateSortie|date('d/m/Y') : '' }}</td>
-                <td>{{ jeu_video.prix ? jeu_video.prix|format_currency('EUR', locale: 'de') : '' }}</td>
-                <td>{{ jeu_video.description }}</td>
-                <td>{{ jeu_video.editeur.nom }}</td>
-                <td>{{ jeu_video.genre.nom }}</td>
-                <td>{{ jeu_video.developpeur.nom }}</td>
-                <!-- <td>{{ jeu_video.createdAt ? jeu_video.createdAt|date('Y-m-d H:i:s') : '' }}</td> -->
-                <!-- <td>{{ jeu_video.updatedAt ? jeu_video.updatedAt|date('Y-m-d H:i:s') : '' }}</td> -->
-                <td>
-                    <a href="{{ path('app_jeu_video_show', {'id': jeu_video.id}) }}">Consulter</a>
-                    <a href="{{ path('app_jeu_video_edit', {'id': jeu_video.id}) }}">Modifier</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="9">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
-
-    <a href="{{ path('app_jeu_video_new') }}">Ajouter un jeu</a>
+    <div class="overflow-y-auto border border-grey rounded" style="max-height: 55vh;">
+        <table class="table table-hover align-middle w-100" style="table-layout: fixed;">
+            <thead class="table-light sticky-top">
+                <tr>
+                    <th style="width: 4%;">Id</th>
+                    <th style="width: 12%;">Titre</th>
+                    <th style="width: 10%;">Image</th>
+                    <th style="width: 9%;">Date de sortie</th>
+                    <th style="width: 7%;">Prix</th>
+                    <th style="width: 18%;">Description</th>
+                    <th style="width: 10%;">Éditeur</th>
+                    <th style="width: 8%;">Genre</th>
+                    <th style="width: 10%;">Développeur</th>
+                    <th style="width: 12%;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for jeu_video in jeu_videos %}
+                <tr>
+                    <td>{{ jeu_video.id }}</td>
+                    <td class="fw-semibold text-truncate">{{ jeu_video.titre }}</td>
+                    <td>
+                        {% if jeu_video.imageUrl %}
+                            <img src="{{ asset('uploads/' ~ jeu_video.imageUrl) }}" alt="{{ jeu_video.titre }}" class="img-thumbnail w-100" style="max-height: 60px; object-fit: cover;">
+                        {% else %}
+                            <span class="text-muted small">Aucune image</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-truncate">{{ jeu_video.dateSortie ? jeu_video.dateSortie|date('d/m/Y') : '' }}</td>
+                    <td class="text-truncate">{{ jeu_video.prix ? jeu_video.prix|format_currency('EUR', locale: 'de') : '' }}</td>
+                    <td class="text-truncate"><small class="text-muted">{{ jeu_video.description }}</small></td>
+                    <td class="text-truncate">{{ jeu_video.editeur ? jeu_video.editeur.nom : '' }}</td>
+                    <td class="text-truncate">{{ jeu_video.genre ? jeu_video.genre.nom : '' }}</td>
+                    <td class="text-truncate">{{ jeu_video.developpeur ? jeu_video.developpeur.nom : '' }}</td>
+                    <td>
+                        <div class="d-flex flex-column gap-1">
+                            {{ include('components/button.html.twig', {'action': 'consulter', 'href': path('app_jeu_video_show', {'id': jeu_video.id})}) }}
+                            {{ include('components/button.html.twig', {'action': 'modifier', 'href': path('app_jeu_video_edit', {'id': jeu_video.id})}) }}
+                        </div>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
 {% endblock %}

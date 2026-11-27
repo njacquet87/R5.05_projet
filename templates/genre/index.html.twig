@@ -1,39 +1,50 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Listing des genres de jeux videos{% endblock %}
+{% block title %}Liste des genres de jeux vidéo{% endblock %}
 
 {% block body %}
-    <h1>Listing des genres de jeux videos</h1>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Liste des genres de jeux vidéo</h1>
+        {{ include('components/button.html.twig', {'action': 'ajouter', 'href': path('app_genre_new'), 'label': 'Ajouter un genre', 'width': 150 }) }}
+    </div>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Nom</th>
-                <th>Description</th>
-                <th>Est actif</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for genre in genres %}
-            <tr>
-                <td>{{ genre.id }}</td>
-                <td>{{ genre.nom }}</td>
-                <td>{{ genre.description }}</td>
-                <td>{{ genre.actif ? 'Oui' : 'Non' }}</td>
-                <td>
-                    <a href="{{ path('app_genre_show', {'id': genre.id}) }}">Consulter</a>
-                    <a href="{{ path('app_genre_edit', {'id': genre.id}) }}">Modifier</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="7">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
-
-    <a href="{{ path('app_genre_new') }}">Ajouter un genre</a>
+    <div class="overflow-y-auto border border-grey rounded" style="max-height: 55vh;">
+        <table class="table table-hover align-middle w-100" style="table-layout: fixed;">
+            <thead class="table-light sticky-top">
+                <tr>
+                    <th style="width: 10%;">Id</th>
+                    <th style="width: 30%;">Nom</th>
+                    <th style="width: 35%;">Description</th>
+                    <th style="width: 10%;">Est actif</th>
+                    <th style="width: 15%;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for genre in genres %}
+                <tr>
+                    <td>{{ genre.id }}</td>
+                    <td class="fw-semibold text-truncate">{{ genre.nom }}</td>
+                    <td class="text-truncate"><small class="text-muted">{{ genre.description }}</small></td>
+                    <td>
+                        {% if genre.actif %}
+                            <span class="badge bg-success">Oui</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Non</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div class="d-flex flex-column gap-1">
+                            {{ include('components/button.html.twig', {'action': 'consulter', 'href': path('app_genre_show', {'id': genre.id})}) }}
+                            {{ include('components/button.html.twig', {'action': 'modifier', 'href': path('app_genre_edit', {'id': genre.id})}) }}
+                        </div>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted py-3">Aucun genre trouvé</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
 {% endblock %}

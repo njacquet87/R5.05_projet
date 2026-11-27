@@ -1,0 +1,33 @@
+{% set currentRoute = app.request ? app.request.attributes.get('_route') : '' %}
+{% set currentItem = knp_menu_get_current_item('main') %}
+{% set subLabel = null %}
+
+{% if currentRoute ends with '_new' %}
+    {% set subLabel = 'Ajouter' %}
+{% elseif currentRoute ends with '_edit' %}
+    {% set subLabel = 'Modifier' %}
+{% elseif currentRoute ends with '_show' %}
+    {% set subLabel = 'Consulter' %}
+{% endif %}
+
+<nav class="bg-white border rounded p-2 mb-3 shadow-sm" aria-label="Fil d'Ariane">
+    <ol class="breadcrumb mb-0">
+        {% if currentRoute == 'app_default' %}
+            <li class="breadcrumb-item active" aria-current="page">Accueil</li>
+        {% else %}
+            <li class="breadcrumb-item">
+                <a href="{{ path('app_default') }}" class="text-decoration-none">Accueil</a>
+            </li>
+            {% if currentItem and currentItem.name != 'root' and currentItem.name != 'Accueil' %}
+                {% if subLabel %}
+                    <li class="breadcrumb-item">
+                        <a href="{{ currentItem.uri }}" class="text-decoration-none">{{ currentItem.label }}</a>
+                    </li>
+                    <li class="breadcrumb-item active" aria-current="page">{{ subLabel }}</li>
+                {% else %}
+                    <li class="breadcrumb-item active" aria-current="page">{{ currentItem.label }}</li>
+                {% endif %}
+            {% endif %}
+        {% endif %}
+    </ol>
+</nav>

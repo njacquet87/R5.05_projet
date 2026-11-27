@@ -1,11 +1,14 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New JeuVideo{% endblock %}
+{% block title %}Créer un nouveau jeu vidéo{% endblock %}
 
 {% block body %}
-    <h1>Créer un nouveau jeu vidéo</h1>
+    <div class="d-flex align-items-center gap-2">
+        {{ include('components/button.html.twig', {'action': 'retour', 'href': path('app_jeu_video_index'), 'label': '← Retour'}) }}
+        <h1 class="h3">Créer un nouveau jeu vidéo</h1>
+    </div>
 
-    {{ include('jeu_video/_form.html.twig') }}
-
-    <a href="{{ path('app_jeu_video_index') }}">Retour à la liste des jeux</a>
+    <div class="card p-3 mb-3">
+        {{ include('jeu_video/_form.html.twig') }}
+    </div>
 {% endblock %}

@@ -1,13 +1,18 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit JeuVideo{% endblock %}
+{% block title %}Modifier le jeu vidéo : {{ jeu_video.titre }}{% endblock %}
 
 {% block body %}
-    <h1>Edit JeuVideo</h1>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="d-flex gap-2 align-items-center">
+            {{ include('components/button.html.twig', {'action': 'retour', 'href': path('app_jeu_video_index'), 'label': '← Retour'}) }}
+            <h1 class="h3 mb-0">Modifier le jeu vidéo</h1>
+        </div>
 
-    {{ include('jeu_video/_form.html.twig', {'button_label': 'Modifier'}) }}
+        {{ include('jeu_video/_delete_form.html.twig') }}
+    </div>
 
-    <a href="{{ path('app_jeu_video_index') }}">Revenir à la liste</a>
-
-    {{ include('jeu_video/_delete_form.html.twig') }}
+    <div class="card p-3 mb-3">
+        {{ include('jeu_video/_form.html.twig', {'button_label': 'Modifier'}) }}
+    </div>
 {% endblock %}

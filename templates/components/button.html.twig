@@ -1,0 +1,29 @@
+{% set variant = 'btn-secondary' %}
+{% set defaultLabel = 'Valider' %}
+
+{% if action == 'supprimer' %}
+    {% set variant = 'btn-danger' %}
+    {% set defaultLabel = 'Supprimer' %}
+{% elseif action == 'modifier' %}
+    {% set variant = 'btn-warning text-dark' %}
+    {% set defaultLabel = 'Modifier' %}
+{% elseif action == 'ajouter' %}
+    {% set variant = 'btn-success' %}
+    {% set defaultLabel = 'Ajouter' %}
+{% elseif action == 'consulter' %}
+    {% set variant = 'btn-primary' %}
+    {% set defaultLabel = 'Consulter' %}
+{% elseif action == 'retour' %}
+    {% set variant = 'btn-outline-secondary' %}
+    {% set defaultLabel = 'Retour' %}
+{% endif %}
+
+{% set btnLabel = label|default(defaultLabel) %}
+{% set btnWidth = width|default(110) %}
+{% set extraClass = class|default('') %}
+
+{% if href is defined and href %}
+    <a href="{{ href }}" class="btn {{ variant }} btn-sm {{ extraClass }}" style="width: {{ btnWidth }}px;">{{ btnLabel }}</a>
+{% else %}
+    <button type="{{ type|default('submit') }}" class="btn {{ variant }} btn-sm {{ extraClass }}" style="width: {{ btnWidth }}px;">{{ btnLabel }}</button>
+{% endif %}

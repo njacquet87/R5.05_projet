@@ -3,39 +3,48 @@
 {% block title %}Liste des développeurs{% endblock %}
 
 {% block body %}
-    <h1>Liste des développeurs</h1>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Liste des développeurs</h1>
+        {{ include('components/button.html.twig', {'action': 'ajouter', 'href': path('app_developpeur_new'), 'label': 'Ajouter un développeur', 'width': 200}) }}
+    </div>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Nom</th>
-                <th>Pays</th>
-                <th>SiteWeb</th>
-                <th>Description</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for developpeur in developpeurs %}
-            <tr>
-                <td>{{ developpeur.id }}</td>
-                <td>{{ developpeur.nom }}</td>
-                <td>{{ developpeur.pays }}</td>
-                <td><a href="{{ developpeur.siteWeb }}">{{ developpeur.siteWeb }}</a></td>
-                <td>{{ developpeur.description }}</td>
-                <td>
-                    <a href="{{ path('app_developpeur_show', {'id': developpeur.id}) }}">Consulter</a>
-                    <a href="{{ path('app_developpeur_edit', {'id': developpeur.id}) }}">Modifier</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="8">Aucun résultat trouvé</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
-
-    <a href="{{ path('app_developpeur_new') }}">Ajouter un développeur</a>
+    <div class="overflow-y-auto border border-grey rounded" style="max-height: 55vh;">
+        <table class="table table-hover align-middle w-100" style="table-layout: fixed;">
+            <thead class="table-light sticky-top">
+                <tr>
+                    <th style="width: 8%;">Id</th>
+                    <th style="width: 25%;">Nom</th>
+                    <th style="width: 15%;">Pays</th>
+                    <th style="width: 15%;">Site Web</th>
+                    <th style="width: 22%;">Description</th>
+                    <th style="width: 15%;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for developpeur in developpeurs %}
+                <tr>
+                    <td>{{ developpeur.id }}</td>
+                    <td class="fw-semibold text-truncate">{{ developpeur.nom }}</td>
+                    <td class="text-truncate">{{ developpeur.pays }}</td>
+                    <td class="text-truncate">
+                        {% if developpeur.siteWeb %}
+                            <a href="{{ developpeur.siteWeb }}" target="_blank" rel="noopener noreferrer" class="text-decoration-none">{{ developpeur.siteWeb }}</a>
+                        {% endif %}
+                    </td>
+                    <td class="text-truncate"><small class="text-muted">{{ developpeur.description }}</small></td>
+                    <td>
+                        <div class="d-flex flex-column gap-1">
+                            {{ include('components/button.html.twig', {'action': 'consulter', 'href': path('app_developpeur_show', {'id': developpeur.id})}) }}
+                            {{ include('components/button.html.twig', {'action': 'modifier', 'href': path('app_developpeur_edit', {'id': developpeur.id})}) }}
+                        </div>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted py-3">Aucun résultat trouvé</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
 {% endblock %}

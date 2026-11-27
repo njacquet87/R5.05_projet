@@ -3,39 +3,48 @@
 {% block title %}Liste des éditeurs{% endblock %}
 
 {% block body %}
-    <h1>Liste des éditeurs</h1>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Liste des éditeurs</h1>
+        {{ include('components/button.html.twig', {'action': 'ajouter', 'href': path('app_editeur_new'), 'label': 'Ajouter un éditeur', 'width': 150}) }}
+    </div>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Nom</th>
-                <th>Pays</th>
-                <th>Description</th>
-                <th>SiteWeb</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for editeur in editeurs %}
-            <tr>
-                <td>{{ editeur.id }}</td>
-                <td>{{ editeur.nom }}</td>
-                <td>{{ editeur.pays }}</td>
-                <td>{{ editeur.description }}</td>
-                <td><a href="{{ editeur.siteWeb }}">{{ editeur.siteWeb }}</a></td>
-                <td>
-                    <a href="{{ path('app_editeur_show', {'id': editeur.id}) }}">Consulter</a>
-                    <a href="{{ path('app_editeur_edit', {'id': editeur.id}) }}">Modifier</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="8">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
-
-    <a href="{{ path('app_editeur_new') }}">Ajouter un éditeur</a>
+    <div class="overflow-y-auto border border-grey rounded" style="max-height: 55vh;">
+        <table class="table table-hover align-middle w-100" style="table-layout: fixed;">
+            <thead class="table-light sticky-top">
+                <tr>
+                    <th style="width: 8%;">Id</th>
+                    <th style="width: 25%;">Nom</th>
+                    <th style="width: 15%;">Pays</th>
+                    <th style="width: 22%;">Description</th>
+                    <th style="width: 15%;">Site Web</th>
+                    <th style="width: 15%;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for editeur in editeurs %}
+                <tr>
+                    <td>{{ editeur.id }}</td>
+                    <td class="fw-semibold text-truncate">{{ editeur.nom }}</td>
+                    <td class="text-truncate">{{ editeur.pays }}</td>
+                    <td class="text-truncate"><small class="text-muted">{{ editeur.description }}</small></td>
+                    <td class="text-truncate">
+                        {% if editeur.siteWeb %}
+                            <a href="{{ editeur.siteWeb }}" target="_blank" rel="noopener noreferrer" class="text-decoration-none">{{ editeur.siteWeb }}</a>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div class="d-flex flex-column gap-1">
+                            {{ include('components/button.html.twig', {'action': 'consulter', 'href': path('app_editeur_show', {'id': editeur.id})}) }}
+                            {{ include('components/button.html.twig', {'action': 'modifier', 'href': path('app_editeur_edit', {'id': editeur.id})}) }}
+                        </div>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted py-3">Aucun éditeur trouvé</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
 {% endblock %}

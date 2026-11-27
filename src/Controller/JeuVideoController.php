@@ -49,11 +49,10 @@ final class JeuVideoController extends AbstractController
                         $this->getParameter('images_directory'),
                         $newFilename
                     );
+                    $jeuVideo->setImageUrl($newFilename);
                 } catch (FileException $e) {
-                    // Gestion d'erreur si le déplacement échoue
+                    $this->addFlash('danger', 'Erreur lors de l\'upload de l\'image : ' . $e->getMessage());
                 }
-
-                $jeuVideo->setImageUrl($newFilename);
             }
 
             $entityManager->persist($jeuVideo);
@@ -97,11 +96,10 @@ final class JeuVideoController extends AbstractController
                         $this->getParameter('images_directory'),
                         $newFilename
                     );
+                    $jeuVideo->setImageUrl($newFilename);
                 } catch (FileException $e) {
-                    // Gestion d'erreur si le déplacement échoue
+                    $this->addFlash('danger', 'Erreur lors de l\'upload de l\'image : ' . $e->getMessage());
                 }
-
-                $jeuVideo->setImageUrl($newFilename);
             }
 
             $jeuVideo->setUpdatedAt(new \DateTimeImmutable());

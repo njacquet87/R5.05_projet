@@ -1,69 +1,72 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}JeuVideo{% endblock %}
+{% block title %}Jeu vidéo : {{ jeu_video.titre }}{% endblock %}
 
 {% block body %}
-    <h1>JeuVideo {{ jeu_video.titre }}</h1>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="d-flex gap-2 align-items-center">
+            {{ include('components/button.html.twig', {'action': 'retour', 'href': path('app_jeu_video_index'), 'label': '← Retour'}) }}
+            <h1 class="h3">{{ jeu_video.titre }}</h1>
+        </div>
 
+        <div class="d-flex gap-2">
+            {{ include('components/button.html.twig', {'action': 'modifier', 'href': path('app_jeu_video_edit', {'id': jeu_video.id}), 'label': 'Modifier ce jeu', 'width': 150}) }}
+            {{ include('jeu_video/_delete_form.html.twig') }}
+        </div>
+    </div>
 
-    <table class="table">
+    <table class="table table-bordered">
         <tbody>
             <tr>
-                <th>Id</th>
+                <th class="w-25 bg-light">Id</th>
                 <td>{{ jeu_video.id }}</td>
             </tr>
             <tr>
-                <th>Titre</th>
-                <td>{{ jeu_video.titre }}</td>
+                <th class="bg-light">Titre</th>
+                <td class="fw-semibold">{{ jeu_video.titre }}</td>
             </tr>
             <tr>
-                <th>Date de sortie</th>
+                <th class="bg-light">Date de sortie</th>
                 <td>{{ jeu_video.dateSortie ? jeu_video.dateSortie|date('d/m/Y') : '' }}</td>
             </tr>
             <tr>
-                <th>Prix</th>
+                <th class="bg-light">Prix</th>
                 <td>{{ jeu_video.prix|format_currency('EUR', locale='de') }}</td>
             </tr>
             <tr>
-                <th>Description</th>
+                <th class="bg-light">Description</th>
                 <td>{{ jeu_video.description }}</td>
             </tr>
             <tr>
-                <th>Image</th>
+                <th class="bg-light">Image</th>
                 <td>
                     {% if jeu_video.imageUrl %}
-                        <img src="{{ asset('uploads/' ~ jeu_video.imageUrl) }}" alt="{{ jeu_video.titre }}" width="150">
+                        <img src="{{ asset('uploads/' ~ jeu_video.imageUrl) }}" alt="{{ jeu_video.titre }}" class="img-thumbnail" style="max-width: 250px;">
                     {% else %}
-                        <p>Aucune image pour ce jeux.</p>
+                        <span class="text-muted">Aucune image pour ce jeu.</span>
                     {% endif %}
                 </td>
             </tr>
             <tr>
-                <th>Éditeur</th>
-                <td>{{ jeu_video.editeur.nom }}</td>
+                <th class="bg-light">Éditeur</th>
+                <td>{{ jeu_video.editeur ? jeu_video.editeur.nom : '' }}</td>
             </tr>
             <tr>
-                <th>Genre</th>
-                <td>{{ jeu_video.genre.nom }}</td>
+                <th class="bg-light">Genre</th>
+                <td>{{ jeu_video.genre ? jeu_video.genre.nom : '' }}</td>
             </tr>
             <tr>
-                <th>Développeur</th>
-                <td>{{ jeu_video.developpeur.nom }}</td>
+                <th class="bg-light">Développeur</th>
+                <td>{{ jeu_video.developpeur ? jeu_video.developpeur.nom : '' }}</td>
             </tr>
             <tr>
-                <th>Date de création</th>
+                <th class="bg-light">Date de création</th>
                 <td>{{ jeu_video.createdAt ? jeu_video.createdAt|date('d/m/Y H:i') : '' }}</td>
             </tr>
             <tr>
-                <th>Date de modification</th>
+                <th class="bg-light">Date de modification</th>
                 <td>{{ jeu_video.updatedAt ? jeu_video.updatedAt|date('d/m/Y H:i') : '' }}</td>
             </tr>
         </tbody>
     </table>
-    <br>
-    <a href="{{ path('app_jeu_video_index') }}">Retour à la liste des jeux</a>
-    <br>
-    <a href="{{ path('app_jeu_video_edit', {'id': jeu_video.id}) }}">Modifier ce jeu</a>
-    <br>
-    {{ include('jeu_video/_delete_form.html.twig') }}
 {% endblock %}
