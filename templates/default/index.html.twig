@@ -7,9 +7,10 @@
         <h1 class="display-6 fw-bold mb-3">Projet R5.05</h1>
     </div>
 
-    <div class="d-flex gap-2">
-        {{ include('components/button.html.twig', {'action': 'consulter', 'href': path('app_developpeur_index'), 'label': 'Voir les développeurs', 'width': 200}) }}
-        {{ include('components/button.html.twig', {'action': 'consulter', 'href': path('app_editeur_index'), 'label': 'Voir les éditeurs', 'width': 200}) }}
+    <div class="d-flex gap-3 justify-content-between">
         {{ include('components/button.html.twig', {'action': 'consulter', 'href': path('app_jeu_video_index'), 'label': 'Voir les jeux', 'width': 200}) }}
+        {{ include('components/button.html.twig', {'action': 'consulter', 'href': path('app_genre_index'), 'label': 'Voir les jeux', 'width': 200}) }}
+        {{ include('components/button.html.twig', {'action': 'consulter', 'href': path('app_editeur_index'), 'label': 'Voir les développeurs', 'width': 200}) }}
+        {{ include('components/button.html.twig', {'action': 'consulter', 'href': path('app_developpeur_index'), 'label': 'Voir les éditeurs', 'width': 200}) }}
     </div>
 {% endblock %}
