@@ -3,9 +3,16 @@
 {% block title %}Ajouter un jeu à une collection{% endblock %}
 
 {% block body %}
+    {% set backUrl = utilisateur is defined and utilisateur ? path('app_collect_utilisateur_show', {'id': utilisateur.id}) : path('app_collect_index') %}
     <div class="d-flex align-items-center gap-2 mb-3">
-        {{ include('components/button.html.twig', {'action': 'retour', 'href': path('app_collect_index'), 'label': '← Retour'}) }}
-        <h1 class="h3 mb-0">Ajouter un jeu à une collection</h1>
+        {{ include('components/button.html.twig', {'action': 'retour', 'href': backUrl, 'label': '← Retour'}) }}
+        <h1 class="h3 mb-0">
+            {% if utilisateur is defined and utilisateur %}
+                Ajouter un jeu à la collection de {{ utilisateur.prenom }} {{ utilisateur.nom }}
+            {% else %}
+                Ajouter un jeu à une collection
+            {% endif %}
+        </h1>
     </div>
 
     <div class="card p-3 mb-3">

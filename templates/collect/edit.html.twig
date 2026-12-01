@@ -3,9 +3,10 @@
 {% block title %}Modifier un jeu de la collection{% endblock %}
 
 {% block body %}
+    {% set backUrl = collect.utilisateur ? path('app_collect_utilisateur_show', {'id': collect.utilisateur.id}) : path('app_collect_index') %}
     <div class="d-flex justify-content-between align-items-center mb-3">
         <div class="d-flex gap-2 align-items-center">
-            {{ include('components/button.html.twig', {'action': 'retour', 'href': path('app_collect_index'), 'label': '← Retour'}) }}
+            {{ include('components/button.html.twig', {'action': 'retour', 'href': backUrl, 'label': '← Retour'}) }}
             <h1 class="h3 mb-0">Modifier l'élément de collection</h1>
         </div>
 

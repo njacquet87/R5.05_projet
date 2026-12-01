@@ -1,0 +1,75 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Collection de {{ utilisateur.prenom }} {{ utilisateur.nom }}{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="d-flex gap-2 align-items-center">
+            {{ include('components/button.html.twig', {'action': 'retour', 'href': path('app_collect_index'), 'label': '← Retour'}) }}
+            <h1 class="h3 mb-0">Collection de {{ utilisateur.prenom }} {{ utilisateur.nom }}</h1>
+            <span class="badge bg-secondary">{{ utilisateur.pseudo }}</span>
+        </div>
+        {{ include('components/button.html.twig', {'action': 'ajouter', 'href': path('app_collect_new', {'utilisateur': utilisateur.id}), 'label': 'Ajouter un jeu', 'width': 150}) }}
+    </div>
+
+    <div class="overflow-y-auto border border-grey rounded" style="max-height: 55vh;">
+        <table class="table table-hover align-middle w-100" style="table-layout: fixed;">
+            <thead class="table-light sticky-top">
+                <tr>
+                    <th style="width: 22%;">Jeu vidéo</th>
+                    <th style="width: 12%;">Statut</th>
+                    <th style="width: 14%;">Prix d'achat</th>
+                    <th style="width: 12%;">Date d'achat</th>
+                    <th style="width: 13%;">Modifié le</th>
+                    <th style="width: 15%;">Commentaire</th>
+                    <th style="width: 12%;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for collect in collects %}
+                <tr>
+                    <td class="text-truncate">
+                        <div class="fw-semibold text-truncate">{{ collect.jeuVideo ? collect.jeuVideo.titre : '' }}</div>
+                        {% if collect.jeuVideo %}
+                            <small class="text-muted">
+                                {{ collect.jeuVideo.editeur ? collect.jeuVideo.editeur.nom : '' }}
+                                {% if collect.jeuVideo.prix is not null %}
+                                    · {{ collect.jeuVideo.prix|format_currency('EUR', locale: 'fr') }}
+                                {% endif %}
+                            </small>
+                        {% endif %}
+                    </td>
+                    <td class="text-truncate">{{ collect.statut ? collect.statut.getLabel : '' }}</td>
+                    <td class="text-truncate">
+                        {% if collect.prixAchat is not null %}
+                            {{ collect.prixAchat|format_currency('EUR', locale: 'fr') }}
+                            {% if collect.jeuVideo and collect.jeuVideo.prix is not null %}
+                                {% set ecartPrix = collect.prixAchat - collect.jeuVideo.prix %}
+                                <br>
+                                <small class="{{ ecartPrix > 0 ? 'text-danger' : 'text-success' }}">
+                                    (≠ {{ ecartPrix|format_currency('EUR', locale: 'fr') }})
+                                </small>
+                            {% endif %}
+                        {% else %}
+                            <span class="text-muted small">-</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-truncate">{{ collect.dateAchat ? collect.dateAchat|date('d/m/Y') : '-' }}</td>
+                    <td class="text-truncate">{{ collect.dateModifStatut ? collect.dateModifStatut|date('d/m/Y H:i') : '' }}</td>
+                    <td class="text-truncate"><small class="text-muted">{{ collect.commentaire ?: 'Sans commentaire' }}</small></td>
+                    <td>
+                        <div class="d-flex flex-column gap-1">
+                            {{ include('components/button.html.twig', {'action': 'consulter', 'href': path('app_collect_show', {'id': collect.id})}) }}
+                            {{ include('components/button.html.twig', {'action': 'modifier', 'href': path('app_collect_edit', {'id': collect.id})}) }}
+                        </div>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="7" class="text-center text-muted py-4">Aucun jeu dans la collection de {{ utilisateur.prenom }} {{ utilisateur.nom }}.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

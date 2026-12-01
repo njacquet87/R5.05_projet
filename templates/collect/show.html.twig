@@ -3,9 +3,10 @@
 {% block title %}Collection : {{ collect.jeuVideo ? collect.jeuVideo.titre : 'Détail' }}{% endblock %}
 
 {% block body %}
+    {% set backUrl = collect.utilisateur ? path('app_collect_utilisateur_show', {'id': collect.utilisateur.id}) : path('app_collect_index') %}
     <div class="d-flex justify-content-between align-items-center mb-3">
         <div class="d-flex gap-2 align-items-center">
-            {{ include('components/button.html.twig', {'action': 'retour', 'href': path('app_collect_index'), 'label': '← Retour'}) }}
+            {{ include('components/button.html.twig', {'action': 'retour', 'href': backUrl, 'label': '← Retour'}) }}
             <h1 class="h3 mb-0">
                 {% if collect.utilisateur and collect.jeuVideo %}
                     Collection de {{ collect.utilisateur.prenom }} {{ collect.utilisateur.nom }} &gt; {{ collect.jeuVideo.titre }}

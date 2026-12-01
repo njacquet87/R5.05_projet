@@ -4,7 +4,7 @@
 
 {% block body %}
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="h3 mb-0">Liste des collections</h1>
+        <h1 class="h3 mb-0">Gestion des collections de jeux vidéo</h1>
         {{ include('components/button.html.twig', {'action': 'ajouter', 'href': path('app_collect_new'), 'label': 'Ajouter un jeu à une collection', 'width': 220}) }}
     </div>
 
@@ -12,38 +12,37 @@
         <table class="table table-hover align-middle w-100" style="table-layout: fixed;">
             <thead class="table-light sticky-top">
                 <tr>
-                    <th style="width: 5%;">Id</th>
-                    <th style="width: 15%;">Utilisateur</th>
-                    <th style="width: 18%;">Jeu vidéo</th>
-                    <th style="width: 11%;">Statut</th>
-                    <th style="width: 13%;">Modifié le</th>
-                    <th style="width: 9%;">Prix d'achat</th>
-                    <th style="width: 10%;">Date d'achat</th>
-                    <th style="width: 10%;">Commentaire</th>
-                    <th style="width: 12%;">Actions</th>
+                    <th style="width: 7%;">Id</th>
+                    <th style="width: 28%;">Joueur</th>
+                    <th style="width: 25%;">Adresse e-mail</th>
+                    <th style="width: 22%;">Collection</th>
+                    <th style="width: 18%;">Actions</th>
                 </tr>
             </thead>
             <tbody>
-            {% for collect in collects %}
+            {% for utilisateur in utilisateurs %}
+                {% set nbJeux = utilisateur.collects|length %}
                 <tr>
-                    <td>{{ collect.id }}</td>
-                    <td class="text-truncate">{{ collect.utilisateur ? collect.utilisateur.prenom ~ ' ' ~ collect.utilisateur.nom : '' }}</td>
-                    <td class="fw-semibold text-truncate">{{ collect.jeuVideo ? collect.jeuVideo.titre : '' }}</td>
-                    <td class="text-truncate">{{ collect.statut ? collect.statut.getLabel : '' }}</td>
-                    <td class="text-truncate">{{ collect.dateModifStatut ? collect.dateModifStatut|date('d/m/Y H:i') : '' }}</td>
-                    <td class="text-truncate">{{ collect.prixAchat is not null ? collect.prixAchat|format_currency('EUR', locale: 'fr') : '' }}</td>
-                    <td class="text-truncate">{{ collect.dateAchat ? collect.dateAchat|date('d/m/Y') : '' }}</td>
-                    <td class="text-truncate"><small class="text-muted">{{ collect.commentaire }}</small></td>
+                    <td>{{ utilisateur.id }}</td>
+                    <td class="fw-semibold text-truncate">[{{ utilisateur.pseudo }}] {{ utilisateur.prenom }} {{ utilisateur.nom }}</td>
+                    <td class="text-truncate"><small class="text-muted">{{ utilisateur.mail }}</small></td>
+                    <td>
+                        {% if nbJeux > 0 %}
+                            <span class="badge bg-primary">{{ nbJeux }} jeu{{ nbJeux > 1 ? 'x' : '' }} dans la collection</span>
+                        {% else %}
+                            <span class="badge bg-secondary">0 jeu dans la collection</span>
+                        {% endif %}
+                    </td>
                     <td>
                         <div class="d-flex flex-column gap-1">
-                            {{ include('components/button.html.twig', {'action': 'consulter', 'href': path('app_collect_show', {'id': collect.id})}) }}
-                            {{ include('components/button.html.twig', {'action': 'modifier', 'href': path('app_collect_edit', {'id': collect.id})}) }}
+                            {{ include('components/button.html.twig', {'action': 'consulter', 'href': path('app_collect_utilisateur_show', {'id': utilisateur.id}), 'label': 'Consulter', 'width': 140}) }}
+                            {{ include('components/button.html.twig', {'action': 'ajouter', 'href': path('app_collect_new', {'utilisateur': utilisateur.id}), 'label': 'Ajouter un jeu', 'width': 140}) }}
                         </div>
                     </td>
                 </tr>
             {% else %}
                 <tr>
-                    <td colspan="9" class="text-center text-muted py-3">Aucune collection trouvée</td>
+                    <td colspan="5" class="text-center text-muted py-3">Aucun utilisateur trouvé</td>
                 </tr>
             {% endfor %}
             </tbody>
