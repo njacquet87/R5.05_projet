@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter un utilisateur{% endblock %}
+
+{% block body %}
+    <div class="d-flex align-items-center gap-2 mb-3">
+        {{ include('components/button.html.twig', {'action': 'retour', 'href': path('app_utilisateur_index'), 'label': '← Retour'}) }}
+        <h1 class="h3 mb-0">Ajouter un utilisateur</h1>
+    </div>
+
+    <div class="card p-3 mb-3">
+        {{ include('utilisateur/_form.html.twig') }}
+    </div>
+{% endblock %}

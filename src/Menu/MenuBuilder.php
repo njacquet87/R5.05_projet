@@ -38,6 +38,14 @@ class MenuBuilder
         $menuDeveloppeurs->addChild('Liste des développeurs', ['route' => 'app_developpeur_index']);
         $menuDeveloppeurs->addChild('Ajouter', ['route' => 'app_developpeur_new']);
 
+        $menuUtilisateurs = $menu->addChild('Utilisateurs', ['extras' => ['route_prefix' => 'app_utilisateur']]);
+        $menuUtilisateurs->addChild('Liste des utilisateurs', ['route' => 'app_utilisateur_index']);
+        $menuUtilisateurs->addChild('Ajouter', ['route' => 'app_utilisateur_new']);
+
+        $menuCollects = $menu->addChild('Collections', ['extras' => ['route_prefix' => 'app_collect']]);
+        $menuCollects->addChild('Liste des collections', ['route' => 'app_collect_index']);
+        $menuCollects->addChild('Ajouter', ['route' => 'app_collect_new']);
+
         return $menu;
     }
 }

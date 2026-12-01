@@ -2,10 +2,13 @@
 
 namespace App\DataFixtures;
 
+use App\Entity\Collect;
 use App\Entity\Developpeur;
 use App\Entity\Editeur;
 use App\Entity\Genre;
 use App\Entity\JeuVideo;
+use App\Entity\Utilisateur;
+use App\Enum\StatutJeuEnum;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 
@@ -725,6 +728,313 @@ class AppFixtures extends Fixture
         $jeu30->setCreatedAt($now);
         $jeu30->setUpdatedAt($now);
         $manager->persist($jeu30);
+
+        $utilisateur1 = new Utilisateur();
+        $utilisateur1->setPrenom('Laura');
+        $utilisateur1->setNom('DARIEUD');
+        $utilisateur1->setPseudo('Laura34');
+        $utilisateur1->setMail('laura34@yahoo.fr');
+        $utilisateur1->setDateNaissance(new \DateTimeImmutable('1996-04-15'));
+        $utilisateur1->setCreatedAt($now);
+        $utilisateur1->setUpdatedAt($now);
+        $manager->persist($utilisateur1);
+
+        $utilisateur2 = new Utilisateur();
+        $utilisateur2->setPrenom('Denis');
+        $utilisateur2->setNom('DUPOND');
+        $utilisateur2->setPseudo('DDD87');
+        $utilisateur2->setMail('ddd87@gmail.com');
+        $utilisateur2->setDateNaissance(new \DateTimeImmutable('1992-09-22'));
+        $utilisateur2->setCreatedAt($now);
+        $utilisateur2->setUpdatedAt($now);
+        $manager->persist($utilisateur2);
+
+        $utilisateur3 = new Utilisateur();
+        $utilisateur3->setPrenom('Marcelle');
+        $utilisateur3->setNom('DUMONT');
+        $utilisateur3->setPseudo('MarcelleD');
+        $utilisateur3->setMail('marcelle.dumont@gmail.com');
+        $utilisateur3->setDateNaissance(new \DateTimeImmutable('1988-12-03'));
+        $utilisateur3->setCreatedAt($now);
+        $utilisateur3->setUpdatedAt($now);
+        $manager->persist($utilisateur3);
+
+        $utilisateur4 = new Utilisateur();
+        $utilisateur4->setPrenom('Michel');
+        $utilisateur4->setNom('BX');
+        $utilisateur4->setPseudo('MichelBx');
+        $utilisateur4->setMail('michelbx@gmail.com');
+        $utilisateur4->setDateNaissance(new \DateTimeImmutable('1999-07-10'));
+        $utilisateur4->setCreatedAt($now);
+        $utilisateur4->setUpdatedAt($now);
+        $manager->persist($utilisateur4);
+
+        $utilisateur5 = new Utilisateur();
+        $utilisateur5->setPrenom('Sophie');
+        $utilisateur5->setNom('MARTIN');
+        $utilisateur5->setPseudo('SophM');
+        $utilisateur5->setMail('sophie.martin@outlook.fr');
+        $utilisateur5->setDateNaissance(new \DateTimeImmutable('2001-02-18'));
+        $utilisateur5->setCreatedAt($now);
+        $utilisateur5->setUpdatedAt($now);
+        $manager->persist($utilisateur5);
+
+        $utilisateur6 = new Utilisateur();
+        $utilisateur6->setPrenom('Lucas');
+        $utilisateur6->setNom('BERNARD');
+        $utilisateur6->setPseudo('LucasB');
+        $utilisateur6->setMail('lucas.bernard@gmail.com');
+        $utilisateur6->setCreatedAt($now);
+        $utilisateur6->setUpdatedAt($now);
+        $manager->persist($utilisateur6);
+
+        $collect1 = new Collect();
+        $collect1->setUtilisateur($utilisateur1);
+        $collect1->setJeuVideo($jeu8);
+        $collect1->setStatut(StatutJeuEnum::EN_COURS);
+        $collect1->setDateModifStatut(new \DateTime('2025-10-05 18:30:00'));
+        $collect1->setPrixAchat('22.00');
+        $collect1->setDateAchat(new \DateTime('2024-10-04'));
+        $manager->persist($collect1);
+
+        $collect2 = new Collect();
+        $collect2->setUtilisateur($utilisateur1);
+        $collect2->setJeuVideo($jeu9);
+        $collect2->setStatut(StatutJeuEnum::TERMINE);
+        $collect2->setDateModifStatut(new \DateTime('2025-11-20 21:00:00'));
+        $collect2->setPrixAchat('49.66');
+        $collect2->setDateAchat(new \DateTime('2025-11-19'));
+        $collect2->setCommentaire('50 heures de jeu. Moyen');
+        $manager->persist($collect2);
+
+        $collect3 = new Collect();
+        $collect3->setUtilisateur($utilisateur1);
+        $collect3->setJeuVideo($jeu10);
+        $collect3->setStatut(StatutJeuEnum::PLATINE);
+        $collect3->setDateModifStatut(new \DateTime('2025-08-14 14:15:00'));
+        $collect3->setPrixAchat('35.00');
+        $collect3->setDateAchat(new \DateTime('2024-01-12'));
+        $collect3->setCommentaire('Chef-d\'œuvre absolu');
+        $manager->persist($collect3);
+
+        $collect4 = new Collect();
+        $collect4->setUtilisateur($utilisateur1);
+        $collect4->setJeuVideo($jeu12);
+        $collect4->setStatut(StatutJeuEnum::EN_COURS);
+        $collect4->setDateModifStatut(new \DateTime('2026-01-10 20:00:00'));
+        $collect4->setPrixAchat('59.99');
+        $collect4->setDateAchat(new \DateTime('2024-06-01'));
+        $collect4->setCommentaire('Campagne en coop');
+        $manager->persist($collect4);
+
+        $collect5 = new Collect();
+        $collect5->setUtilisateur($utilisateur1);
+        $collect5->setJeuVideo($jeu14);
+        $collect5->setStatut(StatutJeuEnum::POSSEDE);
+        $collect5->setDateModifStatut(new \DateTime('2024-05-03 11:00:00'));
+        $collect5->setPrixAchat('14.99');
+        $collect5->setDateAchat(new \DateTime('2024-05-03'));
+        $manager->persist($collect5);
+
+        $collect6 = new Collect();
+        $collect6->setUtilisateur($utilisateur1);
+        $collect6->setJeuVideo($jeu29);
+        $collect6->setStatut(StatutJeuEnum::TERMINE);
+        $collect6->setDateModifStatut(new \DateTime('2024-09-18 16:45:00'));
+        $collect6->setPrixAchat('4.99');
+        $collect6->setDateAchat(new \DateTime('2024-09-10'));
+        $collect6->setCommentaire('Très bon puzzle');
+        $manager->persist($collect6);
+
+        $collect7 = new Collect();
+        $collect7->setUtilisateur($utilisateur2);
+        $collect7->setJeuVideo($jeu2);
+        $collect7->setStatut(StatutJeuEnum::TERMINE);
+        $collect7->setDateModifStatut(new \DateTime('2024-11-12 19:20:00'));
+        $collect7->setPrixAchat('25.00');
+        $collect7->setDateAchat(new \DateTime('2024-03-15'));
+        $collect7->setCommentaire('Très nerveux');
+        $manager->persist($collect7);
+
+        $collect8 = new Collect();
+        $collect8->setUtilisateur($utilisateur2);
+        $collect8->setJeuVideo($jeu8);
+        $collect8->setStatut(StatutJeuEnum::EN_COURS);
+        $collect8->setDateModifStatut(new \DateTime('2026-02-01 21:10:00'));
+        $collect8->setPrixAchat('39.99');
+        $collect8->setDateAchat(new \DateTime('2025-01-20'));
+        $collect8->setCommentaire('Histoire prenante');
+        $manager->persist($collect8);
+
+        $collect9 = new Collect();
+        $collect9->setUtilisateur($utilisateur2);
+        $collect9->setJeuVideo($jeu9);
+        $collect9->setStatut(StatutJeuEnum::ABANDONNE);
+        $collect9->setDateModifStatut(new \DateTime('2025-04-08 17:00:00'));
+        $collect9->setPrixAchat('29.99');
+        $collect9->setDateAchat(new \DateTime('2024-07-22'));
+        $collect9->setCommentaire('Trop long');
+        $manager->persist($collect9);
+
+        $collect10 = new Collect();
+        $collect10->setUtilisateur($utilisateur2);
+        $collect10->setJeuVideo($jeu11);
+        $collect10->setStatut(StatutJeuEnum::PLATINE);
+        $collect10->setDateModifStatut(new \DateTime('2025-06-25 22:30:00'));
+        $collect10->setPrixAchat('39.99');
+        $collect10->setDateAchat(new \DateTime('2024-08-05'));
+        $collect10->setCommentaire('100% complété');
+        $manager->persist($collect10);
+
+        $collect11 = new Collect();
+        $collect11->setUtilisateur($utilisateur2);
+        $collect11->setJeuVideo($jeu15);
+        $collect11->setStatut(StatutJeuEnum::PRETE);
+        $collect11->setDateModifStatut(new \DateTime('2025-12-03 10:00:00'));
+        $collect11->setPrixAchat('55.00');
+        $collect11->setDateAchat(new \DateTime('2024-02-14'));
+        $collect11->setCommentaire('Prêté à un ami');
+        $manager->persist($collect11);
+
+        $collect12 = new Collect();
+        $collect12->setUtilisateur($utilisateur2);
+        $collect12->setJeuVideo($jeu19);
+        $collect12->setStatut(StatutJeuEnum::SOUHAITE);
+        $collect12->setDateModifStatut(new \DateTime('2026-01-15 09:00:00'));
+        $collect12->setCommentaire('À prendre aux prochaines soldes');
+        $manager->persist($collect12);
+
+        $collect13 = new Collect();
+        $collect13->setUtilisateur($utilisateur3);
+        $collect13->setJeuVideo($jeu2);
+        $collect13->setStatut(StatutJeuEnum::VENDU);
+        $collect13->setDateModifStatut(new \DateTime('2025-05-11 15:40:00'));
+        $collect13->setPrixAchat('29.99');
+        $collect13->setDateAchat(new \DateTime('2024-01-05'));
+        $collect13->setCommentaire('Revendu après avoir fini');
+        $manager->persist($collect13);
+
+        $collect14 = new Collect();
+        $collect14->setUtilisateur($utilisateur3);
+        $collect14->setJeuVideo($jeu7);
+        $collect14->setStatut(StatutJeuEnum::TERMINE);
+        $collect14->setDateModifStatut(new \DateTime('2024-08-29 19:00:00'));
+        $collect14->setPrixAchat('19.99');
+        $collect14->setDateAchat(new \DateTime('2024-04-10'));
+        $collect14->setCommentaire('Énigmes géniales');
+        $manager->persist($collect14);
+
+        $collect15 = new Collect();
+        $collect15->setUtilisateur($utilisateur3);
+        $collect15->setJeuVideo($jeu11);
+        $collect15->setStatut(StatutJeuEnum::POSSEDE);
+        $collect15->setDateModifStatut(new \DateTime('2025-03-17 12:00:00'));
+        $collect15->setPrixAchat('34.99');
+        $collect15->setDateAchat(new \DateTime('2025-03-17'));
+        $manager->persist($collect15);
+
+        $collect16 = new Collect();
+        $collect16->setUtilisateur($utilisateur3);
+        $collect16->setJeuVideo($jeu13);
+        $collect16->setStatut(StatutJeuEnum::EN_COURS);
+        $collect16->setDateModifStatut(new \DateTime('2026-01-22 20:45:00'));
+        $collect16->setPrixAchat('24.99');
+        $collect16->setDateAchat(new \DateTime('2025-09-01'));
+        $collect16->setCommentaire('DLC Phantom Liberty en cours');
+        $manager->persist($collect16);
+
+        $collect17 = new Collect();
+        $collect17->setUtilisateur($utilisateur3);
+        $collect17->setJeuVideo($jeu1);
+        $collect17->setStatut(StatutJeuEnum::TERMINE);
+        $collect17->setDateModifStatut(new \DateTime('2024-02-18 18:10:00'));
+        $collect17->setPrixAchat('15.00');
+        $collect17->setDateAchat(new \DateTime('2024-01-02'));
+        $manager->persist($collect17);
+
+        $collect18 = new Collect();
+        $collect18->setUtilisateur($utilisateur3);
+        $collect18->setJeuVideo($jeu12);
+        $collect18->setStatut(StatutJeuEnum::SOUHAITE);
+        $collect18->setDateModifStatut(new \DateTime('2026-02-10 11:30:00'));
+        $collect18->setCommentaire('Envie d\'y jouer cet été');
+        $manager->persist($collect18);
+
+        $collect19 = new Collect();
+        $collect19->setUtilisateur($utilisateur4);
+        $collect19->setJeuVideo($jeu3);
+        $collect19->setStatut(StatutJeuEnum::EN_COURS);
+        $collect19->setDateModifStatut(new \DateTime('2025-09-14 21:00:00'));
+        $collect19->setPrixAchat('0.00');
+        $collect19->setDateAchat(new \DateTime('2024-02-01'));
+        $collect19->setCommentaire('Free-to-play');
+        $manager->persist($collect19);
+
+        $collect20 = new Collect();
+        $collect20->setUtilisateur($utilisateur4);
+        $collect20->setJeuVideo($jeu4);
+        $collect20->setStatut(StatutJeuEnum::TERMINE);
+        $collect20->setDateModifStatut(new \DateTime('2024-12-01 16:00:00'));
+        $collect20->setPrixAchat('29.99');
+        $collect20->setDateAchat(new \DateTime('2024-06-18'));
+        $manager->persist($collect20);
+
+        $collect21 = new Collect();
+        $collect21->setUtilisateur($utilisateur4);
+        $collect21->setJeuVideo($jeu5);
+        $collect21->setStatut(StatutJeuEnum::PLATINE);
+        $collect21->setDateModifStatut(new \DateTime('2024-07-04 14:00:00'));
+        $collect21->setPrixAchat('9.99');
+        $collect21->setDateAchat(new \DateTime('2024-05-20'));
+        $collect21->setCommentaire('Tous les succès débloqués');
+        $manager->persist($collect21);
+
+        $collect22 = new Collect();
+        $collect22->setUtilisateur($utilisateur4);
+        $collect22->setJeuVideo($jeu16);
+        $collect22->setStatut(StatutJeuEnum::POSSEDE);
+        $collect22->setDateModifStatut(new \DateTime('2025-02-11 10:15:00'));
+        $collect22->setPrixAchat('14.99');
+        $collect22->setDateAchat(new \DateTime('2025-02-11'));
+        $manager->persist($collect22);
+
+        $collect23 = new Collect();
+        $collect23->setUtilisateur($utilisateur4);
+        $collect23->setJeuVideo($jeu20);
+        $collect23->setStatut(StatutJeuEnum::ABANDONNE);
+        $collect23->setDateModifStatut(new \DateTime('2025-06-09 13:50:00'));
+        $collect23->setPrixAchat('19.99');
+        $collect23->setDateAchat(new \DateTime('2024-03-03'));
+        $manager->persist($collect23);
+
+        $collect24 = new Collect();
+        $collect24->setUtilisateur($utilisateur4);
+        $collect24->setJeuVideo($jeu26);
+        $collect24->setStatut(StatutJeuEnum::EN_COURS);
+        $collect24->setDateModifStatut(new \DateTime('2026-01-28 19:30:00'));
+        $collect24->setPrixAchat('44.99');
+        $collect24->setDateAchat(new \DateTime('2025-11-28'));
+        $collect24->setCommentaire('Mode multi très fun');
+        $manager->persist($collect24);
+
+        $collect25 = new Collect();
+        $collect25->setUtilisateur($utilisateur5);
+        $collect25->setJeuVideo($jeu5);
+        $collect25->setStatut(StatutJeuEnum::TERMINE);
+        $collect25->setDateModifStatut(new \DateTime('2025-07-19 17:20:00'));
+        $collect25->setPrixAchat('12.99');
+        $collect25->setDateAchat(new \DateTime('2024-11-02'));
+        $collect25->setCommentaire('Super histoire');
+        $manager->persist($collect25);
+
+        $collect26 = new Collect();
+        $collect26->setUtilisateur($utilisateur5);
+        $collect26->setJeuVideo($jeu30);
+        $collect26->setStatut(StatutJeuEnum::POSSEDE);
+        $collect26->setDateModifStatut(new \DateTime('2025-10-10 20:00:00'));
+        $collect26->setPrixAchat('24.99');
+        $collect26->setDateAchat(new \DateTime('2025-10-10'));
+        $manager->persist($collect26);
 
         $manager->flush();
     }

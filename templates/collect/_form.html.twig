@@ -1,0 +1,7 @@
+{{ form_start(form) }}
+    {{ form_widget(form) }}
+    <div class="mt-3">
+        {% set actionType = button_label is defined and button_label == 'Modifier' ? 'modifier' : 'ajouter' %}
+        {{ include('components/button.html.twig', {'action': actionType, 'label': button_label|default('Enregistrer')}) }}
+    </div>
+{{ form_end(form) }}

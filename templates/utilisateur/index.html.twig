@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des utilisateurs{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Liste des utilisateurs</h1>
+        {{ include('components/button.html.twig', {'action': 'ajouter', 'href': path('app_utilisateur_new'), 'label': 'Ajouter un utilisateur', 'width': 180}) }}
+    </div>
+
+    <div class="overflow-y-auto border border-grey rounded" style="max-height: 55vh;">
+        <table class="table table-hover align-middle w-100" style="table-layout: fixed;">
+            <thead class="table-light sticky-top">
+                <tr>
+                    <th style="width: 6%;">Id</th>
+                    <th style="width: 12%;">Prénom</th>
+                    <th style="width: 12%;">Nom</th>
+                    <th style="width: 12%;">Pseudo</th>
+                    <th style="width: 22%;">E-mail</th>
+                    <th style="width: 13%;">Date de naissance</th>
+                    <th style="width: 11%;">Jeux</th>
+                    <th style="width: 12%;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for utilisateur in utilisateurs %}
+                <tr>
+                    <td>{{ utilisateur.id }}</td>
+                    <td class="text-truncate">{{ utilisateur.prenom }}</td>
+                    <td class="fw-semibold text-truncate">{{ utilisateur.nom }}</td>
+                    <td class="text-truncate">{{ utilisateur.pseudo }}</td>
+                    <td class="text-truncate"><small class="text-muted">{{ utilisateur.mail }}</small></td>
+                    <td class="text-truncate">{{ utilisateur.dateNaissance ? utilisateur.dateNaissance|date('d/m/Y') : '' }}</td>
+                    <td>
+                        <span class="badge bg-secondary">{{ utilisateur.collects|length }} jeu{{ utilisateur.collects|length > 1 ? 'x' : '' }}</span>
+                    </td>
+                    <td>
+                        <div class="d-flex flex-column gap-1">
+                            {{ include('components/button.html.twig', {'action': 'consulter', 'href': path('app_utilisateur_show', {'id': utilisateur.id})}) }}
+                            {{ include('components/button.html.twig', {'action': 'modifier', 'href': path('app_utilisateur_edit', {'id': utilisateur.id})}) }}
+                        </div>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="8" class="text-center text-muted py-3">Aucun utilisateur trouvé</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}
