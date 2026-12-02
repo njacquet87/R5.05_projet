@@ -42,7 +42,7 @@ class Utilisateur
     /**
      * @var Collection<int, Collect>
      */
-    #[ORM\OneToMany(targetEntity: Collect::class, mappedBy: 'utilisateur')]
+    #[ORM\OneToMany(targetEntity: Collect::class, mappedBy: 'utilisateur', cascade: ['remove'], orphanRemoval: true)]
     private Collection $collects;
 
     public function __construct()
