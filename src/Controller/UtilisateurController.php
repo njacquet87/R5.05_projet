@@ -7,6 +7,8 @@ use App\Form\UtilisateurType;
 use App\Repository\UtilisateurRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\File\Exception\FileException;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -32,6 +34,21 @@ final class UtilisateurController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $imageFile = $form->get('imageProfil')->getData();
+
+            if ($imageFile instanceof UploadedFile) {
+                try {
+                    $utilisateur->setImageProfil($this->uploadProfileImage($imageFile));
+                } catch (FileException $exception) {
+                    $this->addFlash('danger', 'Erreur lors de l\'upload de l\'image : ' . $exception->getMessage());
+
+                    return $this->render('utilisateur/new.html.twig', [
+                        'utilisateur' => $utilisateur,
+                        'form' => $form,
+                    ]);
+                }
+            }
+
             $entityManager->persist($utilisateur);
             $entityManager->flush();
 
@@ -59,6 +76,21 @@ final class UtilisateurController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $imageFile = $form->get('imageProfil')->getData();
+
+            if ($imageFile instanceof UploadedFile) {
+                try {
+                    $utilisateur->setImageProfil($this->uploadProfileImage($imageFile));
+                } catch (FileException $exception) {
+                    $this->addFlash('danger', 'Erreur lors de l\'upload de l\'image : ' . $exception->getMessage());
+
+                    return $this->render('utilisateur/edit.html.twig', [
+                        'utilisateur' => $utilisateur,
+                        'form' => $form,
+                    ]);
+                }
+            }
+
             $utilisateur->setUpdatedAt(new \DateTimeImmutable());
             $entityManager->flush();
 
@@ -69,6 +101,14 @@ final class UtilisateurController extends AbstractController
             'utilisateur' => $utilisateur,
             'form' => $form,
         ]);
+    }
+
+    private function uploadProfileImage(UploadedFile $imageFile): string
+    {
+        $filename = bin2hex(random_bytes(16)) . '.' . ($imageFile->guessExtension() ?? 'bin');
+        $imageFile->move($this->getParameter('images_directory'), $filename);
+
+        return $filename;
     }
 
     #[Route('/{id}', name: 'app_utilisateur_delete', methods: ['POST'])]

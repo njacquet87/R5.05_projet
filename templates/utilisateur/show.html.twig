@@ -44,7 +44,7 @@
                 <th class="bg-light">Image de profil</th>
                 <td>
                     {% if utilisateur.imageProfil %}
-                        <img src="{{ utilisateur.imageProfil }}" alt="{{ utilisateur.pseudo }}" class="img-thumbnail" style="max-width: 150px;">
+                        <img src="{{ asset('uploads/' ~ utilisateur.imageProfil) }}" alt="Image de {{ utilisateur.pseudo }}" class="img-thumbnail" style="max-width: 150px; max-height: 150px; object-fit: cover;">
                     {% else %}
                         <span class="text-muted">Aucune image de profil.</span>
                     {% endif %}
