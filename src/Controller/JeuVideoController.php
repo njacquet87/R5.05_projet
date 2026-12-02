@@ -6,6 +6,7 @@ use App\Entity\JeuVideo;
 use App\Form\JeuVideoType;
 use App\Repository\JeuVideoRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\File\Exception\FileException;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -17,9 +18,15 @@ use Symfony\Component\String\Slugger\SluggerInterface;
 #[Route('/jeu_video')]
 final class JeuVideoController extends AbstractController
 {
+    public function __construct(private readonly LoggerInterface $logger)
+    {
+    }
+
     #[Route(name: 'app_jeu_video_index', methods: ['GET'])]
     public function index(JeuVideoRepository $jeuVideoRepository): Response
     {
+        $this->logger->info('Consultation de la liste des jeux vidéo');
+
         return $this->render('jeu_video/index.html.twig', [
             'jeu_videos' => $jeuVideoRepository->findAll(),
         ]);
@@ -28,6 +35,7 @@ final class JeuVideoController extends AbstractController
     #[Route('/new', name: 'app_jeu_video_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager, SluggerInterface $slugger): Response
     {
+        $this->logger->info('Accès à la création d’un jeu vidéo');
         $jeuVideo = new JeuVideo();
         $jeuVideo->setCreatedAt(new \DateTimeImmutable());
         $jeuVideo->setUpdatedAt(new \DateTimeImmutable());
@@ -51,12 +59,14 @@ final class JeuVideoController extends AbstractController
                     );
                     $jeuVideo->setImageUrl($newFilename);
                 } catch (FileException $e) {
+                    $this->logger->error('Échec de l’upload de l’image du jeu vidéo', ['exception' => $e]);
                     $this->addFlash('danger', 'Erreur lors de l\'upload de l\'image : ' . $e->getMessage());
                 }
             }
 
             $entityManager->persist($jeuVideo);
             $entityManager->flush();
+            $this->logger->info('Création d’un jeu vidéo', ['id' => $jeuVideo->getId()]);
 
             return $this->redirectToRoute('app_jeu_video_index', [], Response::HTTP_SEE_OTHER);
         }
@@ -70,6 +80,8 @@ final class JeuVideoController extends AbstractController
     #[Route('/{id}', name: 'app_jeu_video_show', methods: ['GET'])]
     public function show(JeuVideo $jeuVideo): Response
     {
+        $this->logger->info('Consultation d’un jeu vidéo', ['id' => $jeuVideo->getId()]);
+
         return $this->render('jeu_video/show.html.twig', [
             'jeu_video' => $jeuVideo,
         ]);
@@ -78,6 +90,7 @@ final class JeuVideoController extends AbstractController
     #[Route('/{id}/edit', name: 'app_jeu_video_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, JeuVideo $jeuVideo, EntityManagerInterface $entityManager, SluggerInterface $slugger): Response
     {
+        $this->logger->info('Accès à la modification d’un jeu vidéo', ['id' => $jeuVideo->getId()]);
         $form = $this->createForm(JeuVideoType::class, $jeuVideo);
         $form->handleRequest($request);
 
@@ -98,12 +111,17 @@ final class JeuVideoController extends AbstractController
                     );
                     $jeuVideo->setImageUrl($newFilename);
                 } catch (FileException $e) {
+                    $this->logger->error('Échec de l’upload de l’image du jeu vidéo', [
+                        'id' => $jeuVideo->getId(),
+                        'exception' => $e,
+                    ]);
                     $this->addFlash('danger', 'Erreur lors de l\'upload de l\'image : ' . $e->getMessage());
                 }
             }
 
             $jeuVideo->setUpdatedAt(new \DateTimeImmutable());
             $entityManager->flush();
+            $this->logger->info('Modification d’un jeu vidéo', ['id' => $jeuVideo->getId()]);
 
             return $this->redirectToRoute('app_jeu_video_index', [], Response::HTTP_SEE_OTHER);
         }
@@ -117,9 +135,13 @@ final class JeuVideoController extends AbstractController
     #[Route('/{id}', name: 'app_jeu_video_delete', methods: ['POST'])]
     public function delete(Request $request, JeuVideo $jeuVideo, EntityManagerInterface $entityManager): Response
     {
-        if ($this->isCsrfTokenValid('delete'.$jeuVideo->getId(), $request->getPayload()->getString('_token'))) {
+        $jeuVideoId = $jeuVideo->getId();
+        if ($this->isCsrfTokenValid('delete'.$jeuVideoId, $request->getPayload()->getString('_token'))) {
             $entityManager->remove($jeuVideo);
             $entityManager->flush();
+            $this->logger->info('Suppression d’un jeu vidéo', ['id' => $jeuVideoId]);
+        } else {
+            $this->logger->warning('Échec de suppression d’un jeu vidéo : jeton CSRF invalide', ['id' => $jeuVideoId]);
         }
 
         return $this->redirectToRoute('app_jeu_video_index', [], Response::HTTP_SEE_OTHER);

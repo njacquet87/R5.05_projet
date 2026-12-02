@@ -6,6 +6,7 @@ use App\Entity\Editeur;
 use App\Form\EditeurType;
 use App\Repository\EditeurRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -14,9 +15,15 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/editeur')]
 final class EditeurController extends AbstractController
 {
+    public function __construct(private readonly LoggerInterface $logger)
+    {
+    }
+
     #[Route(name: 'app_editeur_index', methods: ['GET'])]
     public function index(EditeurRepository $editeurRepository): Response
     {
+        $this->logger->info('Consultation de la liste des éditeurs');
+
         return $this->render('editeur/index.html.twig', [
             'editeurs' => $editeurRepository->findAll(),
         ]);
@@ -25,6 +32,7 @@ final class EditeurController extends AbstractController
     #[Route('/new', name: 'app_editeur_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
+        $this->logger->info('Accès à la création d’un éditeur');
         $editeur = new Editeur();
         $form = $this->createForm(EditeurType::class, $editeur);
         $form->handleRequest($request);
@@ -32,6 +40,7 @@ final class EditeurController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->persist($editeur);
             $entityManager->flush();
+            $this->logger->info('Création d’un éditeur', ['id' => $editeur->getId()]);
 
             return $this->redirectToRoute('app_editeur_index', [], Response::HTTP_SEE_OTHER);
         }
@@ -45,6 +54,8 @@ final class EditeurController extends AbstractController
     #[Route('/{id}', name: 'app_editeur_show', methods: ['GET'])]
     public function show(Editeur $editeur): Response
     {
+        $this->logger->info('Consultation d’un éditeur', ['id' => $editeur->getId()]);
+
         return $this->render('editeur/show.html.twig', [
             'editeur' => $editeur,
         ]);
@@ -53,11 +64,13 @@ final class EditeurController extends AbstractController
     #[Route('/{id}/edit', name: 'app_editeur_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Editeur $editeur, EntityManagerInterface $entityManager): Response
     {
+        $this->logger->info('Accès à la modification d’un éditeur', ['id' => $editeur->getId()]);
         $form = $this->createForm(EditeurType::class, $editeur);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
+            $this->logger->info('Modification d’un éditeur', ['id' => $editeur->getId()]);
 
             return $this->redirectToRoute('app_editeur_index', [], Response::HTTP_SEE_OTHER);
         }
@@ -71,9 +84,13 @@ final class EditeurController extends AbstractController
     #[Route('/{id}', name: 'app_editeur_delete', methods: ['POST'])]
     public function delete(Request $request, Editeur $editeur, EntityManagerInterface $entityManager): Response
     {
-        if ($this->isCsrfTokenValid('delete'.$editeur->getId(), $request->getPayload()->getString('_token'))) {
+        $editeurId = $editeur->getId();
+        if ($this->isCsrfTokenValid('delete'.$editeurId, $request->getPayload()->getString('_token'))) {
             $entityManager->remove($editeur);
             $entityManager->flush();
+            $this->logger->info('Suppression d’un éditeur', ['id' => $editeurId]);
+        } else {
+            $this->logger->warning('Échec de suppression d’un éditeur : jeton CSRF invalide', ['id' => $editeurId]);
         }
 
         return $this->redirectToRoute('app_editeur_index', [], Response::HTTP_SEE_OTHER);
