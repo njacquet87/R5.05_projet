@@ -17,11 +17,11 @@
                     <th style="width: 10%;">Image</th>
                     <th style="width: 9%;">Date de sortie</th>
                     <th style="width: 7%;">Prix</th>
-                    <th style="width: 18%;">Description</th>
                     <th style="width: 10%;">Éditeur</th>
                     <th style="width: 8%;">Genre</th>
                     <th style="width: 10%;">Développeur</th>
                     <th style="width: 12%;">Actions</th>
+                    <th style="width: 18%;">Utilisateurs</th>
                 </tr>
             </thead>
             <tbody>
@@ -38,7 +38,6 @@
                     </td>
                     <td class="text-truncate">{{ jeu_video.dateSortie ? jeu_video.dateSortie|date('d/m/Y') : '' }}</td>
                     <td class="text-truncate">{{ jeu_video.prix ? jeu_video.prix|format_currency('EUR', locale: 'de') : '' }}</td>
-                    <td class="text-truncate"><small class="text-muted">{{ jeu_video.description }}</small></td>
                     <td class="text-truncate">{{ jeu_video.editeur ? jeu_video.editeur.nom : '' }}</td>
                     <td class="text-truncate">{{ jeu_video.genre ? jeu_video.genre.nom : '' }}</td>
                     <td class="text-truncate">{{ jeu_video.developpeur ? jeu_video.developpeur.nom : '' }}</td>
@@ -46,6 +45,17 @@
                         <div class="d-flex flex-column gap-1">
                             {{ include('components/button.html.twig', {'action': 'consulter', 'href': path('app_jeu_video_show', {'id': jeu_video.id})}) }}
                             {{ include('components/button.html.twig', {'action': 'modifier', 'href': path('app_jeu_video_edit', {'id': jeu_video.id})}) }}
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex flex-wrap gap-1">
+                            {% for collect in jeu_video.collects %}
+                                <a href="{{ path('app_utilisateur_show', {'id': collect.utilisateur.id}) }}" class="badge bg-primary text-decoration-none">
+                                    {{ collect.utilisateur.pseudo }}
+                                </a>
+                            {% else %}
+                                <span class="text-muted small">Aucun utilisateur</span>
+                            {% endfor %}
                         </div>
                     </td>
                 </tr>
