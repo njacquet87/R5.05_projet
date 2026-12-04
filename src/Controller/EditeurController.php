@@ -38,11 +38,16 @@ final class EditeurController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->persist($editeur);
-            $entityManager->flush();
-            $this->logger->info('Création d’un éditeur', ['id' => $editeur->getId()]);
+            try {
+                $entityManager->persist($editeur);
+                $entityManager->flush();
+                $this->logger->info('Création d’un éditeur', ['id' => $editeur->getId()]);
 
-            return $this->redirectToRoute('app_editeur_index', [], Response::HTTP_SEE_OTHER);
+                return $this->redirectToRoute('app_editeur_index', [], Response::HTTP_SEE_OTHER);
+            } catch (\Throwable $e) {
+                $this->logger->error('Erreur lors de la création d’un éditeur', ['exception' => $e]);
+                $this->addFlash('danger', 'Erreur lors de la création de l\'éditeur.');
+            }
         }
 
         return $this->render('editeur/new.html.twig', [
@@ -69,10 +74,15 @@ final class EditeurController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->flush();
-            $this->logger->info('Modification d’un éditeur', ['id' => $editeur->getId()]);
+            try {
+                $entityManager->flush();
+                $this->logger->info('Modification d’un éditeur', ['id' => $editeur->getId()]);
 
-            return $this->redirectToRoute('app_editeur_index', [], Response::HTTP_SEE_OTHER);
+                return $this->redirectToRoute('app_editeur_index', [], Response::HTTP_SEE_OTHER);
+            } catch (\Throwable $e) {
+                $this->logger->error('Erreur lors de la modification d’un éditeur', ['id' => $editeur->getId(), 'exception' => $e]);
+                $this->addFlash('danger', 'Erreur lors de la modification de l\'éditeur.');
+            }
         }
 
         return $this->render('editeur/edit.html.twig', [
@@ -85,12 +95,18 @@ final class EditeurController extends AbstractController
     public function delete(Request $request, Editeur $editeur, EntityManagerInterface $entityManager): Response
     {
         $editeurId = $editeur->getId();
-        if ($this->isCsrfTokenValid('delete'.$editeurId, $request->getPayload()->getString('_token'))) {
+        if (!$this->isCsrfTokenValid('delete'.$editeurId, $request->getPayload()->getString('_token'))) {
+            $this->logger->warning('Échec de suppression d’un éditeur : jeton CSRF invalide', ['id' => $editeurId]);
+            throw $this->createAccessDeniedException('Jeton CSRF invalide.');
+        }
+
+        try {
             $entityManager->remove($editeur);
             $entityManager->flush();
             $this->logger->info('Suppression d’un éditeur', ['id' => $editeurId]);
-        } else {
-            $this->logger->warning('Échec de suppression d’un éditeur : jeton CSRF invalide', ['id' => $editeurId]);
+        } catch (\Throwable $e) {
+            $this->logger->error('Erreur lors de la suppression d’un éditeur', ['id' => $editeurId, 'exception' => $e]);
+            $this->addFlash('danger', 'Impossible de supprimer cet éditeur (il est peut-être lié à des jeux vidéo).');
         }
 
         return $this->redirectToRoute('app_editeur_index', [], Response::HTTP_SEE_OTHER);

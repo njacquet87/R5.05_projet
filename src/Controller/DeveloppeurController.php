@@ -38,11 +38,16 @@ final class DeveloppeurController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->persist($developpeur);
-            $entityManager->flush();
-            $this->logger->info('Création d’un développeur', ['id' => $developpeur->getId()]);
+            try {
+                $entityManager->persist($developpeur);
+                $entityManager->flush();
+                $this->logger->info('Création d’un développeur', ['id' => $developpeur->getId()]);
 
-            return $this->redirectToRoute('app_developpeur_index', [], Response::HTTP_SEE_OTHER);
+                return $this->redirectToRoute('app_developpeur_index', [], Response::HTTP_SEE_OTHER);
+            } catch (\Throwable $e) {
+                $this->logger->error('Erreur lors de la création d’un développeur', ['exception' => $e]);
+                $this->addFlash('danger', 'Erreur lors de la création du développeur.');
+            }
         }
 
         return $this->render('developpeur/new.html.twig', [
@@ -69,10 +74,15 @@ final class DeveloppeurController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->flush();
-            $this->logger->info('Modification d’un développeur', ['id' => $developpeur->getId()]);
+            try {
+                $entityManager->flush();
+                $this->logger->info('Modification d’un développeur', ['id' => $developpeur->getId()]);
 
-            return $this->redirectToRoute('app_developpeur_index', [], Response::HTTP_SEE_OTHER);
+                return $this->redirectToRoute('app_developpeur_index', [], Response::HTTP_SEE_OTHER);
+            } catch (\Throwable $e) {
+                $this->logger->error('Erreur lors de la modification d’un développeur', ['id' => $developpeur->getId(), 'exception' => $e]);
+                $this->addFlash('danger', 'Erreur lors de la modification du développeur.');
+            }
         }
 
         return $this->render('developpeur/edit.html.twig', [
@@ -85,12 +95,18 @@ final class DeveloppeurController extends AbstractController
     public function delete(Request $request, Developpeur $developpeur, EntityManagerInterface $entityManager): Response
     {
         $developpeurId = $developpeur->getId();
-        if ($this->isCsrfTokenValid('delete'.$developpeurId, $request->getPayload()->getString('_token'))) {
+        if (!$this->isCsrfTokenValid('delete'.$developpeurId, $request->getPayload()->getString('_token'))) {
+            $this->logger->warning('Échec de suppression d’un développeur : jeton CSRF invalide', ['id' => $developpeurId]);
+            throw $this->createAccessDeniedException('Jeton CSRF invalide.');
+        }
+
+        try {
             $entityManager->remove($developpeur);
             $entityManager->flush();
             $this->logger->info('Suppression d’un développeur', ['id' => $developpeurId]);
-        } else {
-            $this->logger->warning('Échec de suppression d’un développeur : jeton CSRF invalide', ['id' => $developpeurId]);
+        } catch (\Throwable $e) {
+            $this->logger->error('Erreur lors de la suppression d’un développeur', ['id' => $developpeurId, 'exception' => $e]);
+            $this->addFlash('danger', 'Impossible de supprimer ce développeur (il est peut-être lié à des jeux vidéo).');
         }
 
         return $this->redirectToRoute('app_developpeur_index', [], Response::HTTP_SEE_OTHER);

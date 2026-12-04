@@ -46,11 +46,11 @@ final class JeuVideoController extends AbstractController
             /** @var UploadedFile $imageFile */
             $imageFile = $form->get('image')->getData();
 
-            if ($imageFile) {
+            if ($imageFile instanceof UploadedFile) {
                 $originalFilename = pathinfo($imageFile->getClientOriginalName(), PATHINFO_FILENAME);
                 $safeFilename = $slugger->slug($originalFilename);
 
-                $newFilename = $safeFilename . '-' . uniqid() . '.' . $imageFile->guessExtension();
+                $newFilename = $safeFilename . '-' . uniqid() . '.' . ($imageFile->guessExtension() ?? 'bin');
 
                 try {
                     $imageFile->move(
@@ -64,11 +64,16 @@ final class JeuVideoController extends AbstractController
                 }
             }
 
-            $entityManager->persist($jeuVideo);
-            $entityManager->flush();
-            $this->logger->info('Création d’un jeu vidéo', ['id' => $jeuVideo->getId()]);
+            try {
+                $entityManager->persist($jeuVideo);
+                $entityManager->flush();
+                $this->logger->info('Création d’un jeu vidéo', ['id' => $jeuVideo->getId()]);
 
-            return $this->redirectToRoute('app_jeu_video_index', [], Response::HTTP_SEE_OTHER);
+                return $this->redirectToRoute('app_jeu_video_index', [], Response::HTTP_SEE_OTHER);
+            } catch (\Throwable $e) {
+                $this->logger->error('Erreur lors de la création d’un jeu vidéo', ['exception' => $e]);
+                $this->addFlash('danger', 'Erreur lors de la création du jeu vidéo.');
+            }
         }
 
         return $this->render('jeu_video/new.html.twig', [
@@ -98,11 +103,11 @@ final class JeuVideoController extends AbstractController
             /** @var UploadedFile $imageFile */
             $imageFile = $form->get('image')->getData();
 
-            if ($imageFile) {
+            if ($imageFile instanceof UploadedFile) {
                 $originalFilename = pathinfo($imageFile->getClientOriginalName(), PATHINFO_FILENAME);
                 $safeFilename = $slugger->slug($originalFilename);
 
-                $newFilename = $safeFilename . '-' . uniqid() . '.' . $imageFile->guessExtension();
+                $newFilename = $safeFilename . '-' . uniqid() . '.' . ($imageFile->guessExtension() ?? 'bin');
 
                 try {
                     $imageFile->move(
@@ -119,11 +124,16 @@ final class JeuVideoController extends AbstractController
                 }
             }
 
-            $jeuVideo->setUpdatedAt(new \DateTimeImmutable());
-            $entityManager->flush();
-            $this->logger->info('Modification d’un jeu vidéo', ['id' => $jeuVideo->getId()]);
+            try {
+                $jeuVideo->setUpdatedAt(new \DateTimeImmutable());
+                $entityManager->flush();
+                $this->logger->info('Modification d’un jeu vidéo', ['id' => $jeuVideo->getId()]);
 
-            return $this->redirectToRoute('app_jeu_video_index', [], Response::HTTP_SEE_OTHER);
+                return $this->redirectToRoute('app_jeu_video_index', [], Response::HTTP_SEE_OTHER);
+            } catch (\Throwable $e) {
+                $this->logger->error('Erreur lors de la modification d’un jeu vidéo', ['id' => $jeuVideo->getId(), 'exception' => $e]);
+                $this->addFlash('danger', 'Erreur lors de la modification du jeu vidéo.');
+            }
         }
 
         return $this->render('jeu_video/edit.html.twig', [
@@ -136,12 +146,18 @@ final class JeuVideoController extends AbstractController
     public function delete(Request $request, JeuVideo $jeuVideo, EntityManagerInterface $entityManager): Response
     {
         $jeuVideoId = $jeuVideo->getId();
-        if ($this->isCsrfTokenValid('delete'.$jeuVideoId, $request->getPayload()->getString('_token'))) {
+        if (!$this->isCsrfTokenValid('delete'.$jeuVideoId, $request->getPayload()->getString('_token'))) {
+            $this->logger->warning('Échec de suppression d’un jeu vidéo : jeton CSRF invalide', ['id' => $jeuVideoId]);
+            throw $this->createAccessDeniedException('Jeton CSRF invalide.');
+        }
+
+        try {
             $entityManager->remove($jeuVideo);
             $entityManager->flush();
             $this->logger->info('Suppression d’un jeu vidéo', ['id' => $jeuVideoId]);
-        } else {
-            $this->logger->warning('Échec de suppression d’un jeu vidéo : jeton CSRF invalide', ['id' => $jeuVideoId]);
+        } catch (\Throwable $e) {
+            $this->logger->error('Erreur lors de la suppression d’un jeu vidéo', ['id' => $jeuVideoId, 'exception' => $e]);
+            $this->addFlash('danger', 'Erreur lors de la suppression du jeu vidéo.');
         }
 
         return $this->redirectToRoute('app_jeu_video_index', [], Response::HTTP_SEE_OTHER);

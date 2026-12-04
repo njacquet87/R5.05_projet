@@ -58,11 +58,16 @@ final class UtilisateurController extends AbstractController
                 }
             }
 
-            $entityManager->persist($utilisateur);
-            $entityManager->flush();
-            $this->logger->info('Création d’un utilisateur', ['id' => $utilisateur->getId()]);
+            try {
+                $entityManager->persist($utilisateur);
+                $entityManager->flush();
+                $this->logger->info('Création d’un utilisateur', ['id' => $utilisateur->getId()]);
 
-            return $this->redirectToRoute('app_utilisateur_index', [], Response::HTTP_SEE_OTHER);
+                return $this->redirectToRoute('app_utilisateur_index', [], Response::HTTP_SEE_OTHER);
+            } catch (\Throwable $exception) {
+                $this->logger->error('Erreur lors de la création d’un utilisateur', ['exception' => $exception]);
+                $this->addFlash('danger', 'Erreur lors de la création de l\'utilisateur.');
+            }
         }
 
         return $this->render('utilisateur/new.html.twig', [
@@ -108,11 +113,19 @@ final class UtilisateurController extends AbstractController
                 }
             }
 
-            $utilisateur->setUpdatedAt(new \DateTimeImmutable());
-            $entityManager->flush();
-            $this->logger->info('Modification d’un utilisateur', ['id' => $utilisateur->getId()]);
+            try {
+                $utilisateur->setUpdatedAt(new \DateTimeImmutable());
+                $entityManager->flush();
+                $this->logger->info('Modification d’un utilisateur', ['id' => $utilisateur->getId()]);
 
-            return $this->redirectToRoute('app_utilisateur_index', [], Response::HTTP_SEE_OTHER);
+                return $this->redirectToRoute('app_utilisateur_index', [], Response::HTTP_SEE_OTHER);
+            } catch (\Throwable $exception) {
+                $this->logger->error('Erreur lors de la modification d’un utilisateur', [
+                    'id' => $utilisateur->getId(),
+                    'exception' => $exception,
+                ]);
+                $this->addFlash('danger', 'Erreur lors de la modification de l\'utilisateur.');
+            }
         }
 
         return $this->render('utilisateur/edit.html.twig', [
@@ -133,12 +146,18 @@ final class UtilisateurController extends AbstractController
     public function delete(Request $request, Utilisateur $utilisateur, EntityManagerInterface $entityManager): Response
     {
         $utilisateurId = $utilisateur->getId();
-        if ($this->isCsrfTokenValid('delete'.$utilisateurId, $request->getPayload()->getString('_token'))) {
+        if (!$this->isCsrfTokenValid('delete'.$utilisateurId, $request->getPayload()->getString('_token'))) {
+            $this->logger->warning('Échec de suppression d’un utilisateur : jeton CSRF invalide', ['id' => $utilisateurId]);
+            throw $this->createAccessDeniedException('Jeton CSRF invalide.');
+        }
+
+        try {
             $entityManager->remove($utilisateur);
             $entityManager->flush();
             $this->logger->info('Suppression d’un utilisateur', ['id' => $utilisateurId]);
-        } else {
-            $this->logger->warning('Échec de suppression d’un utilisateur : jeton CSRF invalide', ['id' => $utilisateurId]);
+        } catch (\Throwable $exception) {
+            $this->logger->error('Erreur lors de la suppression d’un utilisateur', ['id' => $utilisateurId, 'exception' => $exception]);
+            $this->addFlash('danger', 'Impossible de supprimer cet utilisateur (il possède peut-être une collection).');
         }
 
         return $this->redirectToRoute('app_utilisateur_index', [], Response::HTTP_SEE_OTHER);

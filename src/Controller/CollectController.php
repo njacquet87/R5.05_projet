@@ -12,6 +12,7 @@ use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 
 #[Route('/collect')]
@@ -50,9 +51,16 @@ final class CollectController extends AbstractController
         $collect->setStatut(StatutJeuEnum::POSSEDE);
         $collect->setDateModifStatut(new \DateTime());
 
-        $utilisateurId = $request->query->getInt('utilisateur');
-        $utilisateur = $utilisateurId > 0 ? $utilisateurRepository->find($utilisateurId) : null;
-        if ($utilisateur) {
+        $utilisateur = null;
+        $utilisateurParam = $request->query->get('utilisateur');
+        if ($utilisateurParam !== null && $utilisateurParam !== '') {
+            if (!ctype_digit((string) $utilisateurParam) || (int) $utilisateurParam <= 0) {
+                throw new BadRequestHttpException('Paramètre utilisateur invalide.');
+            }
+            $utilisateur = $utilisateurRepository->find((int) $utilisateurParam);
+            if (!$utilisateur) {
+                throw $this->createNotFoundException('Utilisateur introuvable.');
+            }
             $collect->setUtilisateur($utilisateur);
         }
 
@@ -60,13 +68,23 @@ final class CollectController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->persist($collect);
-            $entityManager->flush();
-            $this->logger->info('Création d’une collection', ['id' => $collect->getId()]);
+            try {
+                $entityManager->persist($collect);
+                $entityManager->flush();
+                $this->logger->info('Création d’une collection', ['id' => $collect->getId()]);
 
-            return $this->redirectToRoute('app_collect_utilisateur_show', [
-                'id' => $collect->getUtilisateur()->getId(),
-            ], Response::HTTP_SEE_OTHER);
+                $utilisateurId = $collect->getUtilisateur()?->getId();
+                if ($utilisateurId !== null) {
+                    return $this->redirectToRoute('app_collect_utilisateur_show', [
+                        'id' => $utilisateurId,
+                    ], Response::HTTP_SEE_OTHER);
+                }
+
+                return $this->redirectToRoute('app_collect_index', [], Response::HTTP_SEE_OTHER);
+            } catch (\Throwable $e) {
+                $this->logger->error('Erreur lors de la création d’une collection', ['exception' => $e]);
+                $this->addFlash('danger', 'Erreur lors de l\'ajout à la collection.');
+            }
         }
 
         return $this->render('collect/new.html.twig', [
@@ -94,12 +112,22 @@ final class CollectController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->flush();
-            $this->logger->info('Modification d’une collection', ['id' => $collect->getId()]);
+            try {
+                $entityManager->flush();
+                $this->logger->info('Modification d’une collection', ['id' => $collect->getId()]);
 
-            return $this->redirectToRoute('app_collect_utilisateur_show', [
-                'id' => $collect->getUtilisateur()->getId(),
-            ], Response::HTTP_SEE_OTHER);
+                $utilisateurId = $collect->getUtilisateur()?->getId();
+                if ($utilisateurId !== null) {
+                    return $this->redirectToRoute('app_collect_utilisateur_show', [
+                        'id' => $utilisateurId,
+                    ], Response::HTTP_SEE_OTHER);
+                }
+
+                return $this->redirectToRoute('app_collect_index', [], Response::HTTP_SEE_OTHER);
+            } catch (\Throwable $e) {
+                $this->logger->error('Erreur lors de la modification d’une collection', ['id' => $collect->getId(), 'exception' => $e]);
+                $this->addFlash('danger', 'Erreur lors de la modification de la collection.');
+            }
         }
 
         return $this->render('collect/edit.html.twig', [
@@ -114,12 +142,18 @@ final class CollectController extends AbstractController
         $utilisateurId = $collect->getUtilisateur()?->getId();
         $collectId = $collect->getId();
 
-        if ($this->isCsrfTokenValid('delete'.$collectId, $request->getPayload()->getString('_token'))) {
+        if (!$this->isCsrfTokenValid('delete'.$collectId, $request->getPayload()->getString('_token'))) {
+            $this->logger->warning('Échec de suppression d’une collection : jeton CSRF invalide', ['id' => $collectId]);
+            throw $this->createAccessDeniedException('Jeton CSRF invalide.');
+        }
+
+        try {
             $entityManager->remove($collect);
             $entityManager->flush();
             $this->logger->info('Suppression d’une collection', ['id' => $collectId]);
-        } else {
-            $this->logger->warning('Échec de suppression d’une collection : jeton CSRF invalide', ['id' => $collectId]);
+        } catch (\Throwable $e) {
+            $this->logger->error('Erreur lors de la suppression d’une collection', ['id' => $collectId, 'exception' => $e]);
+            $this->addFlash('danger', 'Erreur lors de la suppression de l\'entrée de collection.');
         }
 
         if ($utilisateurId) {
