@@ -12,64 +12,58 @@
         {{ include('components/button.html.twig', {'action': 'ajouter', 'href': path('app_collect_new', {'utilisateur': utilisateur.id}), 'label': 'Ajouter un jeu', 'width': 150}) }}
     </div>
 
-    <div class="overflow-y-auto border border-grey rounded" style="max-height: 55vh;">
-        <table class="table table-hover align-middle w-100" style="table-layout: fixed;">
-            <thead class="table-light sticky-top">
-                <tr>
-                    <th style="width: 22%;">Jeu vidéo</th>
-                    <th style="width: 12%;">Statut</th>
-                    <th style="width: 14%;">Prix d'achat</th>
-                    <th style="width: 12%;">Date d'achat</th>
-                    <th style="width: 13%;">Modifié le</th>
-                    <th style="width: 15%;">Commentaire</th>
-                    <th style="width: 12%;">Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-            {% for collect in collects %}
-                <tr>
-                    <td class="text-truncate">
-                        <div class="fw-semibold text-truncate">{{ collect.jeuVideo ? collect.jeuVideo.titre : '' }}</div>
-                        {% if collect.jeuVideo %}
-                            <small class="text-muted">
-                                {{ collect.jeuVideo.editeur ? collect.jeuVideo.editeur.nom : '' }}
-                                {% if collect.jeuVideo.prix is not null %}
-                                    · {{ collect.jeuVideo.prix|format_currency('EUR', locale: 'fr') }}
-                                {% endif %}
-                            </small>
-                        {% endif %}
-                    </td>
-                    <td class="text-truncate">{{ collect.statut ? collect.statut.getLabel : '' }}</td>
-                    <td class="text-truncate">
-                        {% if collect.prixAchat is not null %}
-                            {{ collect.prixAchat|format_currency('EUR', locale: 'fr') }}
-                            {% if collect.jeuVideo and collect.jeuVideo.prix is not null %}
-                                {% set ecartPrix = collect.prixAchat - collect.jeuVideo.prix %}
-                                <br>
-                                <small class="{{ ecartPrix > 0 ? 'text-danger' : 'text-success' }}">
-                                    (≠ {{ ecartPrix|format_currency('EUR', locale: 'fr') }})
-                                </small>
-                            {% endif %}
+    <div class="row row-cols-1 row-cols-md-2 g-3">
+        {% for collect in collects %}
+            {% set jeu = collect.jeuVideo %}
+            <div class="col">
+                <article class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h2 class="h5 card-title">{{ jeu ? jeu.titre : 'Jeu indisponible' }}</h2>
+                        {% if jeu and jeu.imageUrl %}
+                            <img src="{{ asset('uploads/' ~ jeu.imageUrl) }}" alt="{{ jeu.titre }}" class="card-img-top" style="height: 180px; object-fit: contain;">
                         {% else %}
-                            <span class="text-muted small">-</span>
+                            <div class="card-img-top d-flex align-items-center justify-content-center bg-light" style="height: 180px;">
+                                <span class="text-muted">Aucune image disponible</span>
+                            </div>
                         {% endif %}
-                    </td>
-                    <td class="text-truncate">{{ collect.dateAchat ? collect.dateAchat|date('d/m/Y') : '-' }}</td>
-                    <td class="text-truncate">{{ collect.dateModifStatut ? collect.dateModifStatut|date('d/m/Y H:i') : '' }}</td>
-                    <td class="text-truncate"><small class="text-muted">{{ collect.commentaire ?: 'Sans commentaire' }}</small></td>
-                    <td>
-                        <div class="d-flex flex-column gap-1">
-                            {{ include('components/button.html.twig', {'action': 'consulter', 'href': path('app_collect_show', {'id': collect.id})}) }}
-                            {{ include('components/button.html.twig', {'action': 'modifier', 'href': path('app_collect_edit', {'id': collect.id})}) }}
+                        <div>
+                            <div class="mb-2"><div class="fw-semibold">Éditeur</div><div>{{ jeu and jeu.editeur ? jeu.editeur.nom : '-' }}</div></div>
+                            <div class="mb-2"><div class="fw-semibold">Développeur</div><div>{{ jeu and jeu.developpeur ? jeu.developpeur.nom : '-' }}</div></div>
+                            <div class="mb-2"><div class="fw-semibold">Genre</div><div>{{ jeu and jeu.genre ? jeu.genre.nom : '-' }}</div></div>
+                            <div class="mb-2"><div class="fw-semibold">Date de sortie</div><div>{{ jeu and jeu.dateSortie ? jeu.dateSortie|date('d/m/Y') : '-' }}</div></div>
+                            <div class="mb-2"><div class="fw-semibold">Prix du jeu</div><div>{{ jeu and jeu.prix is not null ? jeu.prix|format_currency('EUR', locale: 'fr') : '-' }}</div></div>
+                            <div class="mb-2"><div class="fw-semibold">Description</div><div>{{ jeu and jeu.description ? jeu.description : '-' }}</div></div>
+                            <div class="mb-2"><div class="fw-semibold">Statut dans la collection</div><div>{{ collect.statut ? collect.statut.getLabel : '-' }}</div></div>
+                            <div class="mb-2">
+                                <div class="fw-semibold">Prix d'achat</div>
+                                <div>
+                                {% if collect.prixAchat is not null %}
+                                    {{ collect.prixAchat|format_currency('EUR', locale: 'fr') }}
+                                    {% if jeu and jeu.prix is not null %}
+                                        {% set ecartPrix = collect.prixAchat - jeu.prix %}
+                                        <br>
+                                        <small class="{{ ecartPrix > 0 ? 'text-danger' : 'text-success' }}">
+                                            ({{ ecartPrix|format_currency('EUR', locale: 'fr') }})
+                                        </small>
+                                    {% endif %}
+                                {% else %}
+                                    -
+                                {% endif %}
+                                </div>
+                            </div>
+                            <div class="mb-2"><div class="fw-semibold">Date d'achat</div><div>{{ collect.dateAchat ? collect.dateAchat|date('d/m/Y') : '-' }}</div></div>
+                            <div><div class="fw-semibold">Commentaire</div><div>{{ collect.commentaire ?: 'Sans commentaire' }}</div></div>
                         </div>
-                    </td>
-                </tr>
-            {% else %}
-                <tr>
-                    <td colspan="7" class="text-center text-muted py-4">Aucun jeu dans la collection de {{ utilisateur.prenom }} {{ utilisateur.nom }}.</td>
-                </tr>
-            {% endfor %}
-            </tbody>
-        </table>
+                    </div>
+                    <div class="card-footer bg-white d-flex flex-wrap gap-2">
+                        {{ include('components/button.html.twig', {'action': 'consulter', 'href': path('app_collect_show', {'id': collect.id})}) }}
+                        {{ include('components/button.html.twig', {'action': 'modifier', 'href': path('app_collect_edit', {'id': collect.id})}) }}
+                        {{ include('collect/_delete_form.html.twig') }}
+                    </div>
+                </article>
+            </div>
+        {% else %}
+            <p class="col-12 text-center text-muted py-4">Aucun jeu dans la collection de {{ utilisateur.prenom }} {{ utilisateur.nom }}.</p>
+        {% endfor %}
     </div>
 {% endblock %}
