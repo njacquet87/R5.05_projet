@@ -22,23 +22,25 @@
             </tr>
             <tr>
                 <th class="bg-light">Nom</th>
-                <td class="fw-semibold">{{ developpeur.nom }}</td>
+                <td class="fw-semibold">{{ developpeur.nom ? developpeur.nom : 'Aucun nom' }}</td>
             </tr>
             <tr>
                 <th class="bg-light">Pays</th>
-                <td>{{ developpeur.pays }}</td>
+                <td>{{ developpeur.pays ? developpeur.pays : 'Aucun pays' }}</td>
             </tr>
             <tr>
                 <th class="bg-light">Site Web</th>
                 <td>
                     {% if developpeur.siteWeb %}
                         <a href="{{ developpeur.siteWeb }}" target="_blank" rel="noopener noreferrer">{{ developpeur.siteWeb }}</a>
+                    {% else %}
+                        Aucune URL
                     {% endif %}
                 </td>
             </tr>
             <tr>
                 <th class="bg-light">Description</th>
-                <td>{{ developpeur.description }}</td>
+                <td>{{ developpeur.description ? developpeur.description : 'Aucune description' }}</td>
             </tr>
         </tbody>
     </table>

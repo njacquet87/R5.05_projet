@@ -31,19 +31,19 @@
                             <div class="mb-2"><div class="fw-semibold">Développeur</div><div>{{ jeu and jeu.developpeur ? jeu.developpeur.nom : '-' }}</div></div>
                             <div class="mb-2"><div class="fw-semibold">Genre</div><div>{{ jeu and jeu.genre ? jeu.genre.nom : '-' }}</div></div>
                             <div class="mb-2"><div class="fw-semibold">Date de sortie</div><div>{{ jeu and jeu.dateSortie ? jeu.dateSortie|date('d/m/Y') : '-' }}</div></div>
-                            <div class="mb-2"><div class="fw-semibold">Prix du jeu</div><div>{{ jeu and jeu.prix is not null ? jeu.prix|format_currency('EUR', locale: 'fr') : '-' }}</div></div>
+                            <div class="mb-2"><div class="fw-semibold">Prix du jeu</div><div>{{ jeu and jeu.prix is not null ? jeu.prix|format_currency('EUR', locale: 'fr_FR') : '-' }}</div></div>
                             <div class="mb-2"><div class="fw-semibold">Description</div><div>{{ jeu and jeu.description ? jeu.description : '-' }}</div></div>
                             <div class="mb-2"><div class="fw-semibold">Statut dans la collection</div><div>{{ collect.statut ? collect.statut.getLabel : '-' }}</div></div>
                             <div class="mb-2">
                                 <div class="fw-semibold">Prix d'achat</div>
                                 <div>
                                 {% if collect.prixAchat is not null %}
-                                    {{ collect.prixAchat|format_currency('EUR', locale: 'fr') }}
+                                    {{ collect.prixAchat|format_currency('EUR', locale: 'fr_FR') }}
                                     {% if jeu and jeu.prix is not null %}
                                         {% set ecartPrix = collect.prixAchat - jeu.prix %}
                                         <br>
                                         <small class="{{ ecartPrix > 0 ? 'text-danger' : 'text-success' }}">
-                                            ({{ ecartPrix|format_currency('EUR', locale: 'fr') }})
+                                            ({{ ecartPrix|format_currency('EUR', locale: 'fr_FR') }})
                                         </small>
                                     {% endif %}
                                 {% else %}

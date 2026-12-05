@@ -22,21 +22,23 @@
             </tr>
             <tr>
                 <th class="bg-light">Nom</th>
-                <td class="fw-semibold">{{ editeur.nom }}</td>
+                <td class="fw-semibold">{{ editeur.nom ? editeur.nom : 'Aucun nom' }}</td>
             </tr>
             <tr>
                 <th class="bg-light">Pays</th>
-                <td>{{ editeur.pays }}</td>
+                <td>{{ editeur.pays ? editeur.pays : 'Aucun pays' }}</td>
             </tr>
             <tr>
                 <th class="bg-light">Description</th>
-                <td>{{ editeur.description }}</td>
+                <td>{{ editeur.description ? editeur.description : 'Aucune description' }}</td>
             </tr>
             <tr>
                 <th class="bg-light">Site Web</th>
                 <td>
                     {% if editeur.siteWeb %}
                         <a href="{{ editeur.siteWeb }}" target="_blank" rel="noopener noreferrer">{{ editeur.siteWeb }}</a>
+                    {% else %}
+                        Aucune URL
                     {% endif %}
                 </td>
             </tr>

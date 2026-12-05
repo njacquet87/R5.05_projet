@@ -24,12 +24,14 @@
             {% for editeur in editeurs %}
                 <tr>
                     <td>{{ editeur.id }}</td>
-                    <td class="fw-semibold text-truncate">{{ editeur.nom }}</td>
-                    <td class="text-truncate">{{ editeur.pays }}</td>
-                    <td class="text-truncate"><small class="text-muted">{{ editeur.description }}</small></td>
+                    <td class="fw-semibold text-truncate">{{ editeur.nom ? editeur.nom : 'Aucun nom' }}</td>
+                    <td class="text-truncate">{{ editeur.pays ? editeur.pays : 'Aucun pays' }}</td>
+                    <td class="text-truncate"><small class="text-muted">{{ editeur.description ? editeur.description : 'Aucune description' }}</small></td>
                     <td class="text-truncate">
                         {% if editeur.siteWeb %}
                             <a href="{{ editeur.siteWeb }}" target="_blank" rel="noopener noreferrer" class="text-decoration-none">{{ editeur.siteWeb }}</a>
+                        {% else %}
+                            Aucune URL
                         {% endif %}
                     </td>
                     <td>

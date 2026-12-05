@@ -23,8 +23,8 @@
             {% for genre in genres %}
                 <tr>
                     <td>{{ genre.id }}</td>
-                    <td class="fw-semibold text-truncate">{{ genre.nom }}</td>
-                    <td class="text-truncate"><small class="text-muted">{{ genre.description }}</small></td>
+                    <td class="fw-semibold text-truncate">{{ genre.nom ? genre.nom : 'Aucun nom' }}</td>
+                    <td class="text-truncate"><small class="text-muted">{{ genre.description ? genre.description : 'Aucune description' }}</small></td>
                     <td>
                         {% if genre.actif %}
                             <span class="badge bg-success">Oui</span>

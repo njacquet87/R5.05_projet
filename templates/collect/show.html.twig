@@ -37,19 +37,19 @@
             </tr>
             <tr>
                 <th class="bg-light">Statut</th>
-                <td>{{ collect.statut ? collect.statut.getLabel : '' }}</td>
+                <td>{{ collect.statut ? collect.statut.getLabel : 'Aucun statut' }}</td>
             </tr>
             <tr>
                 <th class="bg-light">Date de modification du statut</th>
-                <td>{{ collect.dateModifStatut ? collect.dateModifStatut|date('d/m/Y H:i') : '' }}</td>
+                <td>{{ collect.dateModifStatut ? collect.dateModifStatut|date('d/m/Y H:i') : 'Aucune date' }}</td>
             </tr>
             <tr>
                 <th class="bg-light">Prix d'achat</th>
-                <td>{{ collect.prixAchat is not null ? collect.prixAchat|format_currency('EUR', locale: 'fr') : '' }}</td>
+                <td>{{ collect.prixAchat is not null ? collect.prixAchat|format_currency('EUR', locale: 'fr_FR') : 'Aucun prix' }}</td>
             </tr>
             <tr>
                 <th class="bg-light">Date d'achat</th>
-                <td>{{ collect.dateAchat ? collect.dateAchat|date('d/m/Y') : '' }}</td>
+                <td>{{ collect.dateAchat ? collect.dateAchat|date('d/m/Y') : 'Aucune date' }}</td>
             </tr>
             <tr>
                 <th class="bg-light">Commentaire</th>

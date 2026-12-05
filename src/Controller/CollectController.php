@@ -48,6 +48,8 @@ final class CollectController extends AbstractController
     {
         $this->logger->info('Accès à la création d’une collection');
         $collect = new Collect();
+        $collect->setCreatedAt(new \DateTimeImmutable());
+        $collect->setUpdatedAt(new \DateTimeImmutable());
         $collect->setStatut(StatutJeuEnum::POSSEDE);
         $collect->setDateModifStatut(new \DateTime());
 
@@ -107,6 +109,7 @@ final class CollectController extends AbstractController
     #[Route('/{id}/edit', name: 'app_collect_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
     public function edit(Request $request, Collect $collect, EntityManagerInterface $entityManager): Response
     {
+        $collect->setUpdatedAt(new \DateTimeImmutable());
         $this->logger->info('Accès à la modification d’une collection', ['id' => $collect->getId()]);
         $form = $this->createForm(CollectType::class, $collect);
         $form->handleRequest($request);

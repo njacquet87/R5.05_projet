@@ -34,6 +34,8 @@ final class EditeurController extends AbstractController
     {
         $this->logger->info('Accès à la création d’un éditeur');
         $editeur = new Editeur();
+        $editeur->setCreatedAt(new \DateTimeImmutable());
+        $editeur->setUpdatedAt(new \DateTimeImmutable());
         $form = $this->createForm(EditeurType::class, $editeur);
         $form->handleRequest($request);
 

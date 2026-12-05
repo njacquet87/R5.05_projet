@@ -22,11 +22,11 @@
             </tr>
             <tr>
                 <th class="bg-light">Nom</th>
-                <td class="fw-semibold">{{ genre.nom }}</td>
+                <td class="fw-semibold">{{ genre.nom ? genre.nom : 'Aucun nom' }}</td>
             </tr>
             <tr>
                 <th class="bg-light">Description</th>
-                <td>{{ genre.description }}</td>
+                <td>{{ genre.description ? genre.description : 'Aucune description' }}</td>
             </tr>
             <tr>
                 <th class="bg-light">Est actif</th>

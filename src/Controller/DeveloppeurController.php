@@ -34,6 +34,8 @@ final class DeveloppeurController extends AbstractController
     {
         $this->logger->info('Accès à la création d’un développeur');
         $developpeur = new Developpeur();
+        $developpeur->setCreatedAt(new \DateTimeImmutable());
+        $developpeur->setUpdatedAt(new \DateTimeImmutable());
         $form = $this->createForm(DeveloppeurType::class, $developpeur);
         $form->handleRequest($request);
 

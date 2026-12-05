@@ -24,14 +24,16 @@
             {% for developpeur in developpeurs %}
                 <tr>
                     <td>{{ developpeur.id }}</td>
-                    <td class="fw-semibold text-truncate">{{ developpeur.nom }}</td>
-                    <td class="text-truncate">{{ developpeur.pays }}</td>
+                    <td class="fw-semibold text-truncate">{{ developpeur.nom ? developpeur.nom : 'Aucun nom' }}</td>
+                    <td class="text-truncate">{{ developpeur.pays ? developpeur.pays : 'Aucun pays' }}</td>
                     <td class="text-truncate">
                         {% if developpeur.siteWeb %}
                             <a href="{{ developpeur.siteWeb }}" target="_blank" rel="noopener noreferrer" class="text-decoration-none">{{ developpeur.siteWeb }}</a>
+                        {% else %}
+                            <div class="text-truncate">Aucune URL</div>
                         {% endif %}
                     </td>
-                    <td class="text-truncate"><small class="text-muted">{{ developpeur.description }}</small></td>
+                    <td class="text-truncate"><small class="text-muted">{{ developpeur.description ? developpeur.description : 'Aucune description' }}</small></td>
                     <td>
                         <div class="d-flex flex-column gap-1">
                             {{ include('components/button.html.twig', {'action': 'consulter', 'href': path('app_developpeur_show', {'id': developpeur.id})}) }}

@@ -34,6 +34,8 @@ final class GenreController extends AbstractController
     {
         $this->logger->info('Accès à la création d’un genre');
         $genre = new Genre();
+        $genre->setCreatedAt(new \DateTimeImmutable());
+        $genre->setUpdatedAt(new \DateTimeImmutable());
         $form = $this->createForm(GenreType::class, $genre);
         $form->handleRequest($request);
 
