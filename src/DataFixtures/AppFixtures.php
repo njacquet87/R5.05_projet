@@ -795,6 +795,8 @@ class AppFixtures extends Fixture
         $collect1->setDateModifStatut(new \DateTime('2025-10-05 18:30:00'));
         $collect1->setPrixAchat('22.00');
         $collect1->setDateAchat(new \DateTime('2024-10-04'));
+        $collect1->setCreatedAt($now);
+        $collect1->setUpdatedAt($now);
         $manager->persist($collect1);
 
         $collect2 = new Collect();
@@ -805,6 +807,8 @@ class AppFixtures extends Fixture
         $collect2->setPrixAchat('49.66');
         $collect2->setDateAchat(new \DateTime('2025-11-19'));
         $collect2->setCommentaire('50 heures de jeu. Moyen');
+        $collect2->setCreatedAt($now);
+        $collect2->setUpdatedAt($now);
         $manager->persist($collect2);
 
         $collect3 = new Collect();
@@ -815,6 +819,8 @@ class AppFixtures extends Fixture
         $collect3->setPrixAchat('35.00');
         $collect3->setDateAchat(new \DateTime('2024-01-12'));
         $collect3->setCommentaire('Chef-d\'œuvre absolu');
+        $collect3->setCreatedAt($now);
+        $collect3->setUpdatedAt($now);
         $manager->persist($collect3);
 
         $collect4 = new Collect();
@@ -825,6 +831,8 @@ class AppFixtures extends Fixture
         $collect4->setPrixAchat('59.99');
         $collect4->setDateAchat(new \DateTime('2024-06-01'));
         $collect4->setCommentaire('Campagne en coop');
+        $collect4->setCreatedAt($now);
+        $collect4->setUpdatedAt($now);
         $manager->persist($collect4);
 
         $collect5 = new Collect();
@@ -834,6 +842,8 @@ class AppFixtures extends Fixture
         $collect5->setDateModifStatut(new \DateTime('2024-05-03 11:00:00'));
         $collect5->setPrixAchat('14.99');
         $collect5->setDateAchat(new \DateTime('2024-05-03'));
+        $collect5->setCreatedAt($now);
+        $collect5->setUpdatedAt($now);
         $manager->persist($collect5);
 
         $collect6 = new Collect();
@@ -844,6 +854,8 @@ class AppFixtures extends Fixture
         $collect6->setPrixAchat('4.99');
         $collect6->setDateAchat(new \DateTime('2024-09-10'));
         $collect6->setCommentaire('Très bon puzzle');
+        $collect6->setCreatedAt($now);
+        $collect6->setUpdatedAt($now);
         $manager->persist($collect6);
 
         $collect7 = new Collect();
@@ -854,6 +866,8 @@ class AppFixtures extends Fixture
         $collect7->setPrixAchat('25.00');
         $collect7->setDateAchat(new \DateTime('2024-03-15'));
         $collect7->setCommentaire('Très nerveux');
+        $collect7->setCreatedAt($now);
+        $collect7->setUpdatedAt($now);
         $manager->persist($collect7);
 
         $collect8 = new Collect();
@@ -864,6 +878,8 @@ class AppFixtures extends Fixture
         $collect8->setPrixAchat('39.99');
         $collect8->setDateAchat(new \DateTime('2025-01-20'));
         $collect8->setCommentaire('Histoire prenante');
+        $collect8->setCreatedAt($now);
+        $collect8->setUpdatedAt($now);
         $manager->persist($collect8);
 
         $collect9 = new Collect();
@@ -874,6 +890,8 @@ class AppFixtures extends Fixture
         $collect9->setPrixAchat('29.99');
         $collect9->setDateAchat(new \DateTime('2024-07-22'));
         $collect9->setCommentaire('Trop long');
+        $collect9->setCreatedAt($now);
+        $collect9->setUpdatedAt($now);
         $manager->persist($collect9);
 
         $collect10 = new Collect();
@@ -884,6 +902,8 @@ class AppFixtures extends Fixture
         $collect10->setPrixAchat('39.99');
         $collect10->setDateAchat(new \DateTime('2024-08-05'));
         $collect10->setCommentaire('100% complété');
+        $collect10->setCreatedAt($now);
+        $collect10->setUpdatedAt($now);
         $manager->persist($collect10);
 
         $collect11 = new Collect();
@@ -894,6 +914,8 @@ class AppFixtures extends Fixture
         $collect11->setPrixAchat('55.00');
         $collect11->setDateAchat(new \DateTime('2024-02-14'));
         $collect11->setCommentaire('Prêté à un ami');
+        $collect11->setCreatedAt($now);
+        $collect11->setUpdatedAt($now);
         $manager->persist($collect11);
 
         $collect12 = new Collect();
@@ -902,6 +924,8 @@ class AppFixtures extends Fixture
         $collect12->setStatut(StatutJeuEnum::SOUHAITE);
         $collect12->setDateModifStatut(new \DateTime('2026-01-15 09:00:00'));
         $collect12->setCommentaire('À prendre aux prochaines soldes');
+        $collect12->setCreatedAt($now);
+        $collect12->setUpdatedAt($now);
         $manager->persist($collect12);
 
         $collect13 = new Collect();
@@ -912,6 +936,8 @@ class AppFixtures extends Fixture
         $collect13->setPrixAchat('29.99');
         $collect13->setDateAchat(new \DateTime('2024-01-05'));
         $collect13->setCommentaire('Revendu après avoir fini');
+        $collect13->setCreatedAt($now);
+        $collect13->setUpdatedAt($now);
         $manager->persist($collect13);
 
         $collect14 = new Collect();
@@ -922,6 +948,8 @@ class AppFixtures extends Fixture
         $collect14->setPrixAchat('19.99');
         $collect14->setDateAchat(new \DateTime('2024-04-10'));
         $collect14->setCommentaire('Énigmes géniales');
+        $collect14->setCreatedAt($now);
+        $collect14->setUpdatedAt($now);
         $manager->persist($collect14);
 
         $collect15 = new Collect();
@@ -931,6 +959,8 @@ class AppFixtures extends Fixture
         $collect15->setDateModifStatut(new \DateTime('2025-03-17 12:00:00'));
         $collect15->setPrixAchat('34.99');
         $collect15->setDateAchat(new \DateTime('2025-03-17'));
+        $collect15->setCreatedAt($now);
+        $collect15->setUpdatedAt($now);
         $manager->persist($collect15);
 
         $collect16 = new Collect();
@@ -941,6 +971,8 @@ class AppFixtures extends Fixture
         $collect16->setPrixAchat('24.99');
         $collect16->setDateAchat(new \DateTime('2025-09-01'));
         $collect16->setCommentaire('DLC Phantom Liberty en cours');
+        $collect16->setCreatedAt($now);
+        $collect16->setUpdatedAt($now);
         $manager->persist($collect16);
 
         $collect17 = new Collect();
@@ -950,6 +982,8 @@ class AppFixtures extends Fixture
         $collect17->setDateModifStatut(new \DateTime('2024-02-18 18:10:00'));
         $collect17->setPrixAchat('15.00');
         $collect17->setDateAchat(new \DateTime('2024-01-02'));
+        $collect17->setCreatedAt($now);
+        $collect17->setUpdatedAt($now);
         $manager->persist($collect17);
 
         $collect18 = new Collect();
@@ -958,6 +992,8 @@ class AppFixtures extends Fixture
         $collect18->setStatut(StatutJeuEnum::SOUHAITE);
         $collect18->setDateModifStatut(new \DateTime('2026-02-10 11:30:00'));
         $collect18->setCommentaire('Envie d\'y jouer cet été');
+        $collect18->setCreatedAt($now);
+        $collect18->setUpdatedAt($now);
         $manager->persist($collect18);
 
         $collect19 = new Collect();
@@ -968,6 +1004,8 @@ class AppFixtures extends Fixture
         $collect19->setPrixAchat('0.00');
         $collect19->setDateAchat(new \DateTime('2024-02-01'));
         $collect19->setCommentaire('Free-to-play');
+        $collect19->setCreatedAt($now);
+        $collect19->setUpdatedAt($now);
         $manager->persist($collect19);
 
         $collect20 = new Collect();
@@ -977,6 +1015,8 @@ class AppFixtures extends Fixture
         $collect20->setDateModifStatut(new \DateTime('2024-12-01 16:00:00'));
         $collect20->setPrixAchat('29.99');
         $collect20->setDateAchat(new \DateTime('2024-06-18'));
+        $collect20->setCreatedAt($now);
+        $collect20->setUpdatedAt($now);
         $manager->persist($collect20);
 
         $collect21 = new Collect();
@@ -987,6 +1027,8 @@ class AppFixtures extends Fixture
         $collect21->setPrixAchat('9.99');
         $collect21->setDateAchat(new \DateTime('2024-05-20'));
         $collect21->setCommentaire('Tous les succès débloqués');
+        $collect21->setCreatedAt($now);
+        $collect21->setUpdatedAt($now);
         $manager->persist($collect21);
 
         $collect22 = new Collect();
@@ -996,6 +1038,8 @@ class AppFixtures extends Fixture
         $collect22->setDateModifStatut(new \DateTime('2025-02-11 10:15:00'));
         $collect22->setPrixAchat('14.99');
         $collect22->setDateAchat(new \DateTime('2025-02-11'));
+        $collect22->setCreatedAt($now);
+        $collect22->setUpdatedAt($now);
         $manager->persist($collect22);
 
         $collect23 = new Collect();
@@ -1005,6 +1049,8 @@ class AppFixtures extends Fixture
         $collect23->setDateModifStatut(new \DateTime('2025-06-09 13:50:00'));
         $collect23->setPrixAchat('19.99');
         $collect23->setDateAchat(new \DateTime('2024-03-03'));
+        $collect23->setCreatedAt($now);
+        $collect23->setUpdatedAt($now);
         $manager->persist($collect23);
 
         $collect24 = new Collect();
@@ -1015,6 +1061,8 @@ class AppFixtures extends Fixture
         $collect24->setPrixAchat('44.99');
         $collect24->setDateAchat(new \DateTime('2025-11-28'));
         $collect24->setCommentaire('Mode multi très fun');
+        $collect24->setCreatedAt($now);
+        $collect24->setUpdatedAt($now);
         $manager->persist($collect24);
 
         $collect25 = new Collect();
@@ -1025,6 +1073,8 @@ class AppFixtures extends Fixture
         $collect25->setPrixAchat('12.99');
         $collect25->setDateAchat(new \DateTime('2024-11-02'));
         $collect25->setCommentaire('Super histoire');
+        $collect25->setCreatedAt($now);
+        $collect25->setUpdatedAt($now);
         $manager->persist($collect25);
 
         $collect26 = new Collect();
@@ -1034,6 +1084,8 @@ class AppFixtures extends Fixture
         $collect26->setDateModifStatut(new \DateTime('2025-10-10 20:00:00'));
         $collect26->setPrixAchat('24.99');
         $collect26->setDateAchat(new \DateTime('2025-10-10'));
+        $collect26->setCreatedAt($now);
+        $collect26->setUpdatedAt($now);
         $manager->persist($collect26);
 
         $manager->flush();
