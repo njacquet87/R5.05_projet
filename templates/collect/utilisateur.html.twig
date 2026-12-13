@@ -18,7 +18,7 @@
             <div class="col">
                 <article class="card h-100 shadow-sm">
                     <div class="card-body">
-                        <h2 class="h5 card-title">{{ jeu ? jeu.titre : 'Jeu indisponible' }}</h2>
+                        <a href="{{ path('app_jeu_video_show', {'id': jeu.id}) }}" class="h5 card-title">{{ jeu ? jeu.titre : 'Jeu indisponible' }}</a>
                         {% if jeu and jeu.imageUrl %}
                             <img src="{{ asset('uploads/' ~ jeu.imageUrl) }}" alt="{{ jeu.titre }}" class="card-img-top" style="height: 180px; object-fit: contain;">
                         {% else %}
@@ -26,33 +26,64 @@
                                 <span class="text-muted">Aucune image disponible</span>
                             </div>
                         {% endif %}
-                        <div>
-                            <div class="mb-2"><div class="fw-semibold">Éditeur</div><div>{{ jeu and jeu.editeur ? jeu.editeur.nom : '-' }}</div></div>
-                            <div class="mb-2"><div class="fw-semibold">Développeur</div><div>{{ jeu and jeu.developpeur ? jeu.developpeur.nom : '-' }}</div></div>
-                            <div class="mb-2"><div class="fw-semibold">Genre</div><div>{{ jeu and jeu.genre ? jeu.genre.nom : '-' }}</div></div>
-                            <div class="mb-2"><div class="fw-semibold">Date de sortie</div><div>{{ jeu and jeu.dateSortie ? jeu.dateSortie|date('d/m/Y') : '-' }}</div></div>
-                            <div class="mb-2"><div class="fw-semibold">Prix du jeu</div><div>{{ jeu and jeu.prix is not null ? jeu.prix|format_currency('EUR', locale: 'fr_FR') : '-' }}</div></div>
-                            <div class="mb-2"><div class="fw-semibold">Description</div><div>{{ jeu and jeu.description ? jeu.description : '-' }}</div></div>
-                            <div class="mb-2"><div class="fw-semibold">Statut dans la collection</div><div>{{ collect.statut ? collect.statut.getLabel : '-' }}</div></div>
-                            <div class="mb-2">
+                        <div class="p-2">
+                            <div class="mb-2 d-flex justify-content-between">
+                                <div class="fw-semibold">Éditeur</div>
+                                <div class="w-50 text-end">{{ jeu and jeu.editeur ? jeu.editeur.nom : '-' }}</div>
+                            </div>
+                            <div class="mb-2 d-flex justify-content-between">
+                                <div class="fw-semibold">Développeur</div>
+                                <div class="w-50 text-end">{{ jeu and jeu.developpeur ? jeu.developpeur.nom : '-' }}</div>
+                            </div>
+                            <div class="mb-2 d-flex justify-content-between">
+                                <div class="fw-semibold">Genre</div>
+                                <div class="w-50 text-end">{{ jeu and jeu.genre ? jeu.genre.nom : '-' }}</div>
+                            </div>
+                            <div class="mb-2 d-flex justify-content-between">
+                                <div class="fw-semibold">Date de sortie</div>
+                                <div class="w-50 text-end">{{ jeu and jeu.dateSortie ? jeu.dateSortie|date('d/m/Y') : '-' }}</div>
+                            </div>
+                            <div class="mb-2 d-flex justify-content-between">
+                                <div class="fw-semibold">Prix du jeu</div>
+                                <div>{{ jeu and jeu.prix is not null ? jeu.prix|format_currency('EUR', locale: 'fr_FR') : '-' }}</div>
+                            </div>
+                            <div class="mb-2 d-flex justify-content-between">
+                                <div class="fw-semibold">Description</div>
+                                <div class="w-50 text-end">{{ jeu and jeu.description ? jeu.description : '-' }}</div>
+                            </div>
+                            <div class="mb-2 d-flex justify-content-between">
+                                <div class="fw-semibold">Statut dans la collection</div>
+                                <div class="w-50 text-end">{{ collect.statut ? collect.statut.getLabel : '-' }}</div>
+                            </div>
+                            <div class="mb-2 d-flex justify-content-between">
                                 <div class="fw-semibold">Prix d'achat</div>
-                                <div>
+                                <div class="w-50 text-end">
                                 {% if collect.prixAchat is not null %}
                                     {{ collect.prixAchat|format_currency('EUR', locale: 'fr_FR') }}
                                     {% if jeu and jeu.prix is not null %}
                                         {% set ecartPrix = collect.prixAchat - jeu.prix %}
                                         <br>
-                                        <small class="{{ ecartPrix > 0 ? 'text-danger' : 'text-success' }}">
-                                            ({{ ecartPrix|format_currency('EUR', locale: 'fr_FR') }})
-                                        </small>
+                                        {% if ecartPrix > 0 %}
+                                            <small class="text-danger">
+                                                ( + {{ ecartPrix|format_currency('EUR', locale: 'fr_FR') }})
+                                            </small>
+                                        {% else %}
+                                            <small class="text-success">
+                                                ( - {{ ecartPrix|abs|format_currency('EUR', locale: 'fr_FR') }})
+                                            </small>
+                                        {% endif %}
                                     {% endif %}
-                                {% else %}
-                                    -
                                 {% endif %}
                                 </div>
                             </div>
-                            <div class="mb-2"><div class="fw-semibold">Date d'achat</div><div>{{ collect.dateAchat ? collect.dateAchat|date('d/m/Y') : '-' }}</div></div>
-                            <div><div class="fw-semibold">Commentaire</div><div>{{ collect.commentaire ?: 'Sans commentaire' }}</div></div>
+                            <div class="mb-2 d-flex justify-content-between">
+                                <div class="fw-semibold">Date d'achat</div>
+                                <div class="w-50 text-end">{{ collect.dateAchat ? collect.dateAchat|date('d/m/Y') : '-' }}</div>
+                            </div>
+                            <div class="mb-2 d-flex justify-content-between">
+                                <div class="fw-semibold">Commentaire</div>
+                                <div class="w-50 text-end">{{ collect.commentaire ?: 'Sans commentaire' }}</div>
+                            </div>
                         </div>
                     </div>
                     <div class="card-footer bg-white d-flex flex-wrap gap-2">

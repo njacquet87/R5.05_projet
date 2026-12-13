@@ -33,7 +33,11 @@
             </tr>
             <tr>
                 <th class="bg-light">Jeu vidéo</th>
-                <td class="fw-semibold">{{ collect.jeuVideo ? collect.jeuVideo.titre : '' }}</td>
+                <td class="fw-semibold">
+                    <a href="{{ path('app_jeu_video_show', {'id': collect.jeuVideo.id}) }}">
+                        {{ collect.jeuVideo ? collect.jeuVideo.titre : '' }}
+                    </a>
+                </td>
             </tr>
             <tr>
                 <th class="bg-light">Statut</th>
